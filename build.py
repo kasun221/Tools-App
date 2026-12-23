@@ -322,7 +322,7 @@ tool("percentage-calculator","%","Percentage Calculator","Calculators",
 calc();""")
 
 tool("age-calculator","🎂","Age Calculator","Calculators",
- "Calculate exact age in years, months and days from date of birth. උපන් දිනයෙන් වයස ගණනය කරන්න.",
+ "Calculate exact age in years, months and days from date of birth.",
  '<div class="tool"><label>Date of birth</label><input type="date" id="dob"><label>Age at date</label><input type="date" id="at"><div class="row"><button onclick="calc()">Calculate Age</button></div><p class="result" id="out"></p></div>',
  """$('at').value=new Date().toISOString().slice(0,10);
 function calc(){var dob=new Date($('dob').value),at=new Date($('at').value);
@@ -380,8 +380,8 @@ function calc(){var a=new Date($('a').value),b=new Date($('b').value);
  $('out').textContent='Difference: '+Math.abs(days).toLocaleString()+' days'+(days<0?' (end is before start)':'')+'\\n= '+(Math.abs(days)/7).toFixed(1)+' weeks\\n= ~'+(Math.abs(days)/30.44).toFixed(1)+' months\\nWorking days (Mon-Fri): '+(function(){var c=0,d=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));while(d<end){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)c++;}return c;})();}""")
 
 # ---------- SRI LANKA & IMAGES ----------
-tool("nic-checker","🇱🇰","NIC to Date of Birth Checker (Sri Lanka)","Sri Lanka & Images",
- "Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats. හැඳුනුම්පත් අංකයෙන් උපන් දිනය.",
+tool("nic-checker","🇱🇰","NIC to Date of Birth Checker (Sri Lanka)","Images & Documents",
+ "Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats.",
  '<div class="tool"><label>NIC number</label><input id="nic" placeholder="e.g. 198415602345 or 841560234V" style="text-transform:uppercase"><div class="row"><button onclick="check()">Check NIC</button></div><p class="result" id="out">Your NIC is checked only in your browser — it is never sent anywhere.</p></div>',
  """function check(){var nic=$('nic').value.trim().toUpperCase(),year,dayCode,serial='';
  if(/^\\d{12}$/.test(nic)){year=+nic.slice(0,4);dayCode=+nic.slice(4,7);serial=nic.slice(7,11);}
@@ -398,7 +398,7 @@ tool("nic-checker","🇱🇰","NIC to Date of Birth Checker (Sri Lanka)","Sri La
  var age=Math.floor((Date.now()-d)/31557600000);
  $('out').textContent='Date of birth: '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'\\nGender: '+gender+'\\nAge today: '+age+' years\\nBirth year: '+year+' | Day of year code: '+(gender==='Female'?dayCode+500:dayCode);}""")
 
-tool("passport-photo","🪪","Passport Photo Maker (35×45 mm)","Sri Lanka & Images",
+tool("passport-photo","🪪","Passport Photo Maker (35×45 mm)","Images & Documents",
  "Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.",
  '<div class="tool"><label>Choose photo</label><input type="file" id="file" accept="image/*"><label>Zoom</label><input type="range" id="zoom" min="50" max="300" value="100"><div class="row"><button onclick="draw()">Preview</button><button class="ghost" onclick="dl()">Download 35×45mm JPG</button></div><canvas id="cv" width="413" height="531" style="border:1px solid var(--border);margin-top:16px;max-width:280px"></canvas><p class="muted">413×531 px = 35×45 mm at 300 DPI. Drag zoom until face fills the frame correctly.</p></div>',
  """var img=null;
@@ -413,7 +413,7 @@ function draw(){var c=$('cv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect
 function dl(){$('cv').toBlob(function(b){ktDownload(b,'passport-photo-35x45.jpg');},'image/jpeg',0.95);}
 draw();""")
 
-tool("image-compressor","🗜️","Image Compressor","Sri Lanka & Images",
+tool("image-compressor","🗜️","Image Compressor","Images & Documents",
  "Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.",
  '<div class="tool"><label>Choose image</label><input type="file" id="file" accept="image/*"><label>Quality: <span id="qv">70</span>%</label><input type="range" id="q" min="10" max="95" value="70" oninput="$(\'qv\').textContent=this.value"><label>Max width (px, 0 = original)</label><input type="number" id="mw" value="1600"><div class="row"><button onclick="comp()">Compress & Download</button></div><p class="result" id="out"></p><img id="prev" class="preview" alt=""></div>',
  """var file=null;
@@ -429,7 +429,7 @@ function comp(){if(!file){$('out').textContent='Choose an image first';return;}
    ktDownload(b,'compressed.jpg');},'image/jpeg',+$('q').value/100);};
  img.src=URL.createObjectURL(file);}""")
 
-tool("image-resizer","↔️","Image Resizer","Sri Lanka & Images",
+tool("image-resizer","↔️","Image Resizer","Images & Documents",
  "Resize images to exact width and height in pixels, download as JPG or PNG. Free and private.",
  '<div class="tool"><label>Choose image</label><input type="file" id="file" accept="image/*"><div class="row"><div><label>Width (px)</label><input type="number" id="w"></div><div><label>Height (px)</label><input type="number" id="h"></div><div><label>Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div><label><input type="checkbox" id="keep" checked style="width:auto"> Keep aspect ratio</label><div class="row"><button onclick="resize()">Resize & Download</button></div><p class="result" id="out"></p></div>',
  """var img=null;
@@ -446,7 +446,7 @@ function resize(){if(!img){$('out').textContent='Choose an image first';return;}
  c.toBlob(function(b){ktDownload(b,'resized-'+w+'x'+h+'.'+$('fmt').value.split('/')[1].replace('jpeg','jpg'));
   $('out').textContent='Downloaded '+w+' x '+h+' px';},$('fmt').value,0.92);}""")
 
-tool("image-to-pdf","🖼️","Image to PDF Converter","Sri Lanka & Images",
+tool("image-to-pdf","🖼️","Image to PDF Converter","Images & Documents",
  "Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.",
  '<div class="tool"><label>Choose images</label><input type="file" id="file" accept="image/*" multiple><div class="row"><button onclick="make()">Make PDF</button></div><p class="result" id="out">Select one or more images.</p></div>',
  """async function make(){var files=$('file').files;
@@ -464,7 +464,7 @@ tool("image-to-pdf","🖼️","Image to PDF Converter","Sri Lanka & Images",
  $('out').textContent='Done — PDF with '+files.length+' page(s) downloaded.';}""",
  head='<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>')
 
-tool("pdf-tools","📕","PDF Merge & Split","Sri Lanka & Images",
+tool("pdf-tools","📕","PDF Merge & Split","Images & Documents",
  "Merge PDF files into one, or extract pages from a PDF. Works in your browser — files never leave your device.",
  '<div class="tool"><label>Merge: choose 2+ PDF files</label><input type="file" id="mergeFiles" accept="application/pdf" multiple><div class="row"><button onclick="merge()">Merge PDFs</button></div><hr style="border-color:var(--border)"><label>Split: choose 1 PDF</label><input type="file" id="splitFile" accept="application/pdf"><label>Pages to extract (e.g. 1,3,5-7 — empty = all pages as separate files is not supported, use range)</label><input id="pages" placeholder="1-3"><div class="row"><button onclick="split()">Extract Pages</button></div><p class="result" id="out"></p></div>',
  """async function merge(){var files=$('mergeFiles').files;
@@ -496,9 +496,9 @@ async function split(){var f=$('splitFile').files[0];
  $('out').textContent='Done — extracted '+idx.length+' of '+total+' pages.';}""",
  head='<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>')
 
-tool("sinhala-keyboard","🇱🇰","Sinhala Keyboard & Letter Picker","Sri Lanka & Images",
- "Type Sinhala letters online — click letters to build words and copy. සිංහල අකුරු ටයිප් කරන්න.",
- '<div class="tool"><label>Your Sinhala text</label><textarea id="out" placeholder="අකුරු ඔබන්න…"></textarea><div class="row"><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy Text</button><button class="ghost" onclick="back()">⌫ Backspace</button><button class="ghost" onclick="$(\'out\').value+=\' \'">Space</button><button class="ghost" onclick="$(\'out\').value=\'\'">Clear</button></div><div id="board" style="margin-top:16px"></div></div>',
+tool("sinhala-keyboard","🇱🇰","Sinhala Keyboard & Letter Picker","Images & Documents",
+ "Type Sinhala letters online — click letters to build words and copy.",
+ '<div class="tool"><label>Your Sinhala text</label><textarea id="out" placeholder="Click letters to type..."></textarea><div class="row"><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy Text</button><button class="ghost" onclick="back()">⌫ Backspace</button><button class="ghost" onclick="$(\'out\').value+=\' \'">Space</button><button class="ghost" onclick="$(\'out\').value=\'\'">Clear</button></div><div id="board" style="margin-top:16px"></div></div>',
  """var rows=['අ ආ ඇ ඈ ඉ ඊ උ ඌ ඍ එ ඒ ඐ ඔ ඕ ඖ අං අඃ',
 'ක ඛ ග ඝ ඞ ඟ ච ඡ ජ ඣ ඤ ට ඨ ඩ ඪ ණ ඬ ත ථ ද ධ න ඳ ප ඵ බ භ ම ඹ ය ර ල ව ශ ෂ ස හ ළ ෆ',
 'ා ැ ෑ ි ී ු ූ ෘ ෙ ේ ෛ ො ෝ ෞ ් ං ඃ ෲ',
@@ -509,7 +509,7 @@ rows.forEach(function(r){var d=document.createElement('div');d.className='keys';
  $('board').appendChild(d);});
 function back(){var v=$('out').value;$('out').value=v.slice(0,-1);}""")
 
-tool("image-converter","🔄","Image Format Converter","Sri Lanka & Images",
+tool("image-converter","🔄","Image Format Converter","Images & Documents",
  "Convert images between JPG, PNG and WebP formats online free, without uploading.",
  '<div class="tool"><label>Choose image</label><input type="file" id="file" accept="image/*"><label>Convert to</label><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select><div class="row"><button onclick="conv()">Convert & Download</button></div><p class="result" id="out"></p></div>',
  """var file=null;
@@ -526,9 +526,8 @@ function conv(){if(!file){$('out').textContent='Choose an image first';return;}
  img.src=URL.createObjectURL(file);}""")
 
 # ---------- RENDER ----------
-CATS = ["Testers","Developer & Text","Calculators","Sri Lanka & Images"]
-CAT_SI = {"Testers":"පරීක්ෂණ මෙවලම්","Developer & Text":"Developer සහ පෙළ මෙවලම්",
-          "Calculators":"ගණක යන්ත්‍ර","Sri Lanka & Images":"ශ්‍රී ලංකාව සහ පින්තූර"}
+CATS = ["Testers","Developer & Text","Calculators","Images & Documents"]
+CAT_SI = {"Testers":"","Developer & Text":"","Calculators":"","Images & Documents":""}
 
 def layout(title, desc, path, body, head="", depth=0):
     p = "../"*depth
@@ -605,14 +604,14 @@ for cat in CATS:
     cards = "".join(
         f'<a class="card reveal" href="{t["slug"]}/"><div class="ico">{t["icon"]}</div><h3>{html.escape(t["name"])}</h3><p>{html.escape(t["desc"])}</p></a>'
         for t in TOOLS if t["cat"]==cat)
-    sections += f'<h2 class="cat">{cat} <span class="muted" style="font-size:.95rem">· {CAT_SI[cat]}</span></h2><div class="grid">{cards}</div>'
+    sections += f'<h2 class="cat">{cat}</h2><div class="grid">{cards}</div>'
 
 home_body = f"""<div class="hero">
 <div class="aurora"></div>
 <div class="hero-in wrap">
 <p class="pill">✨ {len(TOOLS)} free tools · No sign-up · 100% private</p>
 <h1>Free Online Tools,<br><span class="grad">Beautifully Simple.</span></h1>
-<p>Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and special Sri Lanka tools — all free, all in your browser. ඔබේ ගොනු කිසිවිටෙක upload වන්නේ නැත.</p>
+<p>Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and everyday tools — all free, all in your browser. Your files are never uploaded.</p>
 <div class="search"><input id="toolSearch" type="search" placeholder="🔍 Search tools… (e.g. keyboard, NIC, PDF, loan)" aria-label="Search tools"></div>
 <div class="chips">
 <a class="chip" href="keyboard-tester/">⌨️ Keyboard Tester</a>
@@ -628,7 +627,7 @@ home_body = f"""<div class="hero">
 <div class="grid">
 <div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
 <div class="card"><div class="ico">⚡</div><h3>Fast &amp; free</h3><p>No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
-<div class="card"><div class="ico">🇱🇰</div><h3>Made for Sri Lanka</h3><p>NIC checker, passport photos, Sinhala keyboard and LKR calculators — plus tools for everyone.</p></div>
+<div class="card"><div class="ico">🌍</div><h3>For everyone, worldwide</h3><p>Testers, calculators, image and PDF tools that work on any phone or computer, anywhere.</p></div>
 </div></section>
 </main>"""
 

@@ -1,4 +1,4 @@
-/* Kasun Tools i18n — language selector. English is the source text in HTML;
+/* Toolmint i18n — language selector. English is the source text in HTML;
    other languages translate UI chrome, categories, tool names/descriptions,
    FAQ templates and common buttons/labels. Meta tags stay English for SEO. */
 (function(){
@@ -55,10 +55,10 @@ function apply(lang){
   });
   // document title on tool pages (keep brand)
   var h1=document.querySelector('[data-tool][data-part="name"]');
-  if(h1&&document.title.indexOf('| Kasun Tools')>-1){
+  if(h1&&document.title.indexOf('| Toolmint')>-1){
     if(!document.documentElement.dataset.ktTitle) document.documentElement.dataset.ktTitle=document.title;
     document.title=(lang==='en')?document.documentElement.dataset.ktTitle:
-      h1.textContent+' | Kasun Tools';
+      h1.textContent+' | Toolmint';
   }
 }
 window.ktSetLang=apply;
@@ -80,7 +80,7 @@ made:"Hecho en Sri Lanka",pill:"{n} herramientas gratis · Sin registro · 100% 
 hero1:"Herramientas gratuitas,",hero2:"simplemente hermosas.",
 hero_p:"Probadores de teclado y micrófono, calculadoras, herramientas de imágenes y PDF y utilidades para desarrolladores — todo gratis, en tu navegador. Tus archivos nunca se suben.",
 search_ph:"🔍 Buscar herramientas… (ej. teclado, PDF, préstamo)",
-why:"¿Por qué Kasun Tools?",why1t:"Privado por diseño",why1p:"Todo funciona en tu dispositivo. Fotos, PDF y textos nunca salen de tu teléfono o computadora.",
+why:"¿Por qué Toolmint?",why1t:"Privado por diseño",why1p:"Todo funciona en tu dispositivo. Fotos, PDF y textos nunca salen de tu teléfono o computadora.",
 why2t:"Rápido y gratis",why2p:"Sin registro, sin esperas, sin pagos. Abre una herramienta y úsala en segundos.",
 why3t:"Para todos, en todo el mundo",why3p:"Probadores, calculadoras y herramientas de imágenes y PDF que funcionan en cualquier teléfono o computadora.",
 related:"Herramientas relacionadas",faq_how:"Cómo usar {name}",
@@ -143,7 +143,7 @@ made:"Fabriqué au Sri Lanka",pill:"{n} outils gratuits · Sans inscription · 1
 hero1:"Des outils gratuits,",hero2:"tout simplement beaux.",
 hero_p:"Testeurs de clavier et micro, calculatrices, outils image et PDF, utilitaires pour développeurs — tout est gratuit, dans votre navigateur. Vos fichiers ne sont jamais envoyés.",
 search_ph:"🔍 Rechercher un outil… (ex. clavier, PDF, prêt)",
-why:"Pourquoi Kasun Tools ?",why1t:"Privé par conception",why1p:"Tout fonctionne sur votre appareil. Photos, PDF et textes ne quittent jamais votre téléphone ou ordinateur.",
+why:"Pourquoi Toolmint ?",why1t:"Privé par conception",why1p:"Tout fonctionne sur votre appareil. Photos, PDF et textes ne quittent jamais votre téléphone ou ordinateur.",
 why2t:"Rapide et gratuit",why2p:"Sans inscription, sans attente, sans paiement. Ouvrez un outil et utilisez-le en quelques secondes.",
 why3t:"Pour tout le monde, partout",why3p:"Testeurs, calculatrices et outils image/PDF qui marchent sur tout téléphone ou ordinateur.",
 related:"Outils similaires",faq_how:"Comment utiliser {name}",
@@ -206,7 +206,7 @@ made:"Hergestellt in Sri Lanka",pill:"{n} kostenlose Tools · Keine Anmeldung ·
 hero1:"Kostenlose Online-Tools,",hero2:"wunderschön einfach.",
 hero_p:"Tastatur- und Mikrofontester, Rechner, Bild- und PDF-Tools und Entwickler-Utilities — alles kostenlos, in deinem Browser. Deine Dateien werden nie hochgeladen.",
 search_ph:"🔍 Tools suchen… (z. B. Tastatur, PDF, Kredit)",
-why:"Warum Kasun Tools?",why1t:"Privat von Grund auf",why1p:"Alles läuft auf deinem Gerät. Fotos, PDFs und Texte verlassen dein Handy oder deinen Computer nie.",
+why:"Warum Toolmint?",why1t:"Privat von Grund auf",why1p:"Alles läuft auf deinem Gerät. Fotos, PDFs und Texte verlassen dein Handy oder deinen Computer nie.",
 why2t:"Schnell & kostenlos",why2p:"Keine Anmeldung, kein Warten, keine Zahlung. Tool öffnen und in Sekunden nutzen.",
 why3t:"Für alle, weltweit",why3p:"Tester, Rechner und Bild-/PDF-Tools für jedes Handy und jeden Computer.",
 related:"Ähnliche Tools",faq_how:"So nutzt du {name}",
@@ -269,7 +269,7 @@ made:"Feito no Sri Lanka",pill:"{n} ferramentas grátis · Sem cadastro · 100% 
 hero1:"Ferramentas gratuitas,",hero2:"simplesmente lindas.",
 hero_p:"Testadores de teclado e microfone, calculadoras, ferramentas de imagem e PDF e utilitários para desenvolvedores — tudo grátis, no seu navegador. Seus arquivos nunca são enviados.",
 search_ph:"🔍 Pesquisar ferramentas… (ex. teclado, PDF, empréstimo)",
-why:"Por que Kasun Tools?",why1t:"Privado por design",why1p:"Tudo funciona no seu dispositivo. Fotos, PDFs e textos nunca saem do seu celular ou computador.",
+why:"Por que Toolmint?",why1t:"Privado por design",why1p:"Tudo funciona no seu dispositivo. Fotos, PDFs e textos nunca saem do seu celular ou computador.",
 why2t:"Rápido e grátis",why2p:"Sem cadastro, sem espera, sem pagamento. Abra uma ferramenta e use em segundos.",
 why3t:"Para todos, no mundo todo",why3p:"Testadores, calculadoras e ferramentas de imagem/PDF para qualquer celular ou computador.",
 related:"Ferramentas relacionadas",faq_how:"Como usar {name}",
@@ -332,7 +332,7 @@ made:"श्रीलंका में बनाया गया",pill:"{n} �
 hero1:"मुफ़्त ऑनलाइन टूल,",hero2:"बेहद सरल और सुंदर।",
 hero_p:"कीबोर्ड व माइक टेस्ट, कैलकुलेटर, इमेज व PDF टूल और डेवलपर यूटिलिटी — सब मुफ़्त, आपके ब्राउज़र में। आपकी फ़ाइलें कभी अपलोड नहीं होतीं।",
 search_ph:"🔍 टूल खोजें… (जैसे कीबोर्ड, PDF, लोन)",
-why:"Kasun Tools क्यों?",why1t:"डिज़ाइन से निजी",why1p:"सब कुछ आपके डिवाइस पर चलता है। फ़ोटो, PDF और टेक्स्ट कभी आपके फ़ोन या कंप्यूटर से बाहर नहीं जाते।",
+why:"Toolmint क्यों?",why1t:"डिज़ाइन से निजी",why1p:"सब कुछ आपके डिवाइस पर चलता है। फ़ोटो, PDF और टेक्स्ट कभी आपके फ़ोन या कंप्यूटर से बाहर नहीं जाते।",
 why2t:"तेज़ और मुफ़्त",why2p:"कोई साइन-अप नहीं, कोई इंतज़ार नहीं, कोई भुगतान नहीं। टूल खोलें और सेकंडों में उपयोग करें।",
 why3t:"सबके लिए, पूरी दुनिया में",why3p:"टेस्टर, कैलकुलेटर और इमेज/PDF टूल जो किसी भी फ़ोन या कंप्यूटर पर चलते हैं।",
 related:"संबंधित टूल",faq_how:"{name} का उपयोग कैसे करें",
@@ -395,7 +395,7 @@ made:"صُنع في سريلانكا",pill:"{n} أداة مجانية · بدو�
 hero1:"أدوات مجانية عبر الإنترنت،",hero2:"بسيطة وجميلة.",
 hero_p:"أدوات اختبار لوحة المفاتيح والميكروفون، حاسبات، أدوات صور وPDF وأدوات للمطورين — كلها مجانية في متصفحك. ملفاتك لا تُرفع أبدًا.",
 search_ph:"🔍 ابحث عن أداة… (مثل لوحة مفاتيح، PDF، قرض)",
-why:"لماذا Kasun Tools؟",why1t:"خصوصية بالتصميم",why1p:"كل شيء يعمل على جهازك. الصور وPDF والنصوص لا تغادر هاتفك أو حاسوبك أبدًا.",
+why:"لماذا Toolmint؟",why1t:"خصوصية بالتصميم",why1p:"كل شيء يعمل على جهازك. الصور وPDF والنصوص لا تغادر هاتفك أو حاسوبك أبدًا.",
 why2t:"سريع ومجاني",why2p:"بدون تسجيل وبدون انتظار وبدون دفع. افتح أداة واستخدمها في ثوانٍ.",
 why3t:"للجميع، في كل العالم",why3p:"أدوات اختبار وحاسبات وأدوات صور وPDF تعمل على أي هاتف أو حاسوب.",
 related:"أدوات ذات صلة",faq_how:"كيفية استخدام {name}",
@@ -458,7 +458,7 @@ made:"スリランカ製",pill:"無料ツール{n}個 · 登録不要 · 100%プ
 hero1:"無料オンラインツール、",hero2:"美しくシンプルに。",
 hero_p:"キーボード・マイクテスト、計算機、画像・PDFツール、開発者向けユーティリティ — すべて無料、ブラウザで動作。ファイルはアップロードされません。",
 search_ph:"🔍 ツールを検索…（例：キーボード、PDF、ローン）",
-why:"Kasun Toolsを選ぶ理由",why1t:"プライバシー設計",why1p:"すべてデバイス上で動作。写真・PDF・テキストがスマホやパソコンの外に出ません。",
+why:"Toolmintを選ぶ理由",why1t:"プライバシー設計",why1p:"すべてデバイス上で動作。写真・PDF・テキストがスマホやパソコンの外に出ません。",
 why2t:"高速＆無料",why2p:"登録・待ち時間・支払いなし。開いて数秒で使えます。",
 why3t:"世界中のみんなに",why3p:"どのスマホ・パソコンでも動くテスト、計算、画像・PDFツール。",
 related:"関連ツール",faq_how:"{name}の使い方",

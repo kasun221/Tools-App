@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kasun221.github.io/Tools-App/sitemap.xml
+Sitemap: https://toolmint.web.app/sitemap.xml

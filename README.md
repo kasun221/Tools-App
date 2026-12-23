@@ -1,4 +1,4 @@
-# Kasun Tools — Free Online Tools Website
+# Toolmint — Free Online Tools Website
 
 41 free tools. Pure static HTML/CSS/JS — no build step, no backend, no database.
 Every tool runs in the visitor's browser; files/text are never uploaded.

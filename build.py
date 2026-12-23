@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate Kasun Tools static site. Run: python3 build.py"""
+"""Generate Toolmint static site. Run: python3 build.py"""
 import os, html, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DOMAIN = "https://kasun221.github.io/Tools-App"  # change after deploy
+DOMAIN = "https://toolmint.web.app"  # change after deploy
 
 TOOLS = []
 def tool(slug, icon, name, cat, desc, body, js="", head=""):
@@ -180,7 +180,7 @@ gen();""")
 
 tool("qr-code-generator","📱","QR Code Generator","Developer & Text",
  "Create QR codes for links, text, Wi-Fi and phone numbers. Download as PNG, free.",
- '<div class="tool"><label>Text or link</label><input id="inp" value="https://kasun221.github.io/Tools-App"><label>Size</label><select id="size"><option>256</option><option selected>384</option><option>512</option></select><div class="row"><button onclick="makeQr()">Generate QR</button><button class="ghost" onclick="dlQr()">Download PNG</button></div><div id="qr" style="text-align:center;margin-top:18px"></div></div>',
+ '<div class="tool"><label>Text or link</label><input id="inp" value="https://toolmint.web.app"><label>Size</label><select id="size"><option>256</option><option selected>384</option><option>512</option></select><div class="row"><button onclick="makeQr()">Generate QR</button><button class="ghost" onclick="dlQr()">Download PNG</button></div><div id="qr" style="text-align:center;margin-top:18px"></div></div>',
  """var qrObj=null;
 function makeQr(){$('qr').innerHTML='';qrObj=new QRCode($('qr'),{text:$('inp').value,width:+$('size').value,height:+$('size').value,correctLevel:QRCode.CorrectLevel.M});}
 function dlQr(){var img=$('qr').querySelector('img'),cv=$('qr').querySelector('canvas');
@@ -274,7 +274,7 @@ nowTs();""")
 
 tool("markdown-preview","✍️","Markdown Preview","Developer & Text",
  "Write Markdown and see a live HTML preview. Headings, bold, lists, links and code.",
- '<div class="tool"><label>Markdown</label><textarea id="inp"># Hello Kasun Tools\n\nWrite **bold**, *italic*, and [links](https://example.com).\n\n- Item one\n- Item two\n\n`code` here.</textarea><label>Preview</label><div class="result" id="out" style="white-space:normal"></div></div>',
+ '<div class="tool"><label>Markdown</label><textarea id="inp"># Hello Toolmint\n\nWrite **bold**, *italic*, and [links](https://example.com).\n\n- Item one\n- Item two\n\n`code` here.</textarea><label>Preview</label><div class="result" id="out" style="white-space:normal"></div></div>',
  """function md(t){
  t=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  t=t.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>');
@@ -634,7 +634,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<meta name="apple-mobile-web-app-title" content="Toolmint">
 <link rel="apple-touch-icon" href="{p}assets/icon-192.png">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -648,7 +648,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <body data-prefix="{p}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="{p}index.html" aria-label="Kasun Tools home"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
+<a class="logo" href="{p}index.html" aria-label="Toolmint home"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
 <span class="sp"></span>
 <nav class="nav-links" aria-label="Main">
 <a href="{p}index.html" data-i18n="all_tools">All Tools</a>
@@ -677,7 +677,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <li><a href="{p}privacy/" data-i18n="privacy">Privacy</a></li>
 </ul></nav>
 </div>
-<div class="foot-bar"><span>© {datetime.date.today().year} Kasun Tools</span><span data-i18n="made">Made in Sri Lanka</span></div>
+<div class="foot-bar"><span>© {datetime.date.today().year} Toolmint</span><span data-i18n="made">Made in Sri Lanka</span></div>
 </div></footer>
 <div id="palette" class="palette" hidden role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="palette-backdrop" data-palette-close></div>
@@ -725,7 +725,7 @@ for t in TOOLS:
 </script>"""
     d = os.path.join(ROOT, t["slug"]); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d,"index.html"),"w",encoding="utf-8") as f:
-        f.write(layout(f"{t['name']} — Free Online Tool | Kasun Tools", t["desc"],
+        f.write(layout(f"{t['name']} — Free Online Tool | Toolmint", t["desc"],
                        f"/{t['slug']}/", body, head=t["head"], depth=1))
 
 # homepage
@@ -755,7 +755,7 @@ home_body = f"""<div class="hero">
 </div></div>
 <main class="wrap" id="main">{sections}
 <section class="why reveal">
-<h2 data-i18n="why">Why Kasun Tools?</h2>
+<h2 data-i18n="why">Why Toolmint?</h2>
 <div class="grid why-grid">
 <div class="card why-card"><span class="ico">{ui_icon("shield")}</span><h3 data-i18n="why1t">Private by design</h3><p data-i18n="why1p">Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
 <div class="card why-card"><span class="ico">{ui_icon("zap")}</span><h3 data-i18n="why2t">Fast &amp; free</h3><p data-i18n="why2p">No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
@@ -764,20 +764,20 @@ home_body = f"""<div class="hero">
 </main>"""
 
 with open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8") as f:
-    f.write(layout("Kasun Tools — Free Online Tools | Testers, Calculators, PDF & Image Tools",
+    f.write(layout("Toolmint — Free Online Tools | Testers, Calculators, PDF & Image Tools",
         f"{len(TOOLS)} free online tools: keyboard tester, mic tester, loan calculator, NIC checker, image compressor, PDF merge, QR generator and more. No sign-up, private, mobile-friendly.",
         "/", home_body))
 
 # about / privacy / 404
 for slug,title,desc,content in [
- ("about","About Kasun Tools","About Kasun Tools — free, private online tools made in Sri Lanka.",
-  f"""<main class="wrap prose" id="main"><h1>About Kasun Tools</h1>
-  <p>Kasun Tools is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools such as the NIC date-of-birth checker.</p>
+ ("about","About Toolmint","About Toolmint — free, private online tools made in Sri Lanka.",
+  f"""<main class="wrap prose" id="main"><h1>About Toolmint</h1>
+  <p>Toolmint is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools such as the NIC date-of-birth checker.</p>
   <p>Every tool runs directly in your browser. That means it is fast, it works without sign-up, and your files and text stay private on your own device.</p>
   <p>Made in Sri Lanka, for the whole world.</p></main>"""),
- ("privacy","Privacy Policy | Kasun Tools","Kasun Tools privacy policy — tools run in your browser, files are never uploaded.",
+ ("privacy","Privacy Policy | Toolmint","Toolmint privacy policy — tools run in your browser, files are never uploaded.",
   """<main class="wrap prose" id="main"><h1>Privacy Policy</h1>
-  <p><strong>Your data stays on your device.</strong> All tools on Kasun Tools run locally in your web browser using JavaScript. Text you type, photos you open and PDF files you process are never uploaded to our servers.</p>
+  <p><strong>Your data stays on your device.</strong> All tools on Toolmint run locally in your web browser using JavaScript. Text you type, photos you open and PDF files you process are never uploaded to our servers.</p>
   <h2>Cookies &amp; local storage</h2>
   <p>We store only your dark/light theme preference in your browser's local storage. We do not use tracking cookies.</p>
   <h2>Third-party services</h2>
@@ -789,7 +789,7 @@ for slug,title,desc,content in [
         f.write(layout(title,desc,f"/{slug}/",content,depth=1))
 
 with open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8") as f:
-    f.write(layout("Page Not Found | Kasun Tools","This page does not exist.","/404",
+    f.write(layout("Page Not Found | Toolmint","This page does not exist.","/404",
       '<main class="wrap" id="main" style="text-align:center;padding:80px 16px"><h1 class="grad" style="font-size:4.5rem;margin:0">404</h1><p class="muted">Sorry, this page does not exist.</p><p><a class="btn" href="index.html">Back to all tools</a></p></main>'))
 
 # sitemap / robots / favicon / vercel / speedtest file
@@ -820,7 +820,7 @@ open(os.path.join(ROOT,"assets","palette.js"),"w",encoding="utf-8").write(
 # PWA: manifest + service worker (relative paths; works under /Tools-App/ subpath)
 import json as _json, hashlib as _hashlib
 manifest = {
-  "name": "Kasun Tools", "short_name": "Kasun Tools",
+  "name": "Toolmint", "short_name": "Toolmint",
   "description": f"{len(TOOLS)} free online tools: testers, calculators, image & PDF tools, developer utilities. Private, no sign-up.",
   "lang": "en", "start_url": ".", "scope": ".", "display": "standalone",
   "background_color": "#0b1020", "theme_color": "#7c3aed",
@@ -835,7 +835,7 @@ precache = ["./","index.html","404.html","about/","privacy/","assets/style.css",
             "assets/i18n.js","assets/palette.js","assets/icon-192.png","assets/icon-512.png","favicon.svg",
             "manifest.webmanifest"] + [t["slug"]+"/" for t in TOOLS]
 ver = _hashlib.md5((",".join(precache)+today+"".join(open(os.path.join(ROOT,"assets",f),encoding="utf-8",errors="ignore").read() for f in ["style.css","app.js","i18n.js","palette.js"])).encode()).hexdigest()[:10]
-sw = """// Kasun Tools service worker: cache-first static, network-first HTML
+sw = """// Toolmint service worker: cache-first static, network-first HTML
 var CACHE='kasun-tools-__VER__';
 var PRECACHE=__LIST__;
 self.addEventListener('install',function(e){

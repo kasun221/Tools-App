@@ -1,0 +1,8 @@
+/* TEAM */
+Site: Toolmint — free online tools for everyone
+Contact: contact@toolmint.example
+
+/* SITE */
+Standards: HTML5, CSS3, JavaScript (no framework)
+Languages: English, Spanish, French, German, Portuguese, Hindi, Arabic, Japanese
+Privacy: all tools run locally in your browser; files are never uploaded.

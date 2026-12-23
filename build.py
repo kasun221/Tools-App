@@ -3,6 +3,8 @@
 import os, html, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://toolmint.web.app"  # change after deploy
+# TODO(owner): replace with your real contact email before AdSense application
+OWNER_EMAIL = "contact@toolmint.example"
 
 TOOLS = []
 def tool(slug, icon, name, cat, desc, body, js="", head=""):
@@ -108,7 +110,7 @@ tool("internet-speed-test","🌐","Internet Speed & Ping Test","Testers",
 tool("typing-speed-test","⌨️","Typing Speed Test (WPM)","Testers",
  "Test your typing speed in words per minute (WPM) and accuracy. English typing test free.",
  '<div class="tool"><p class="result" id="text"></p><label>Type here:</label><input id="inp" autocomplete="off" placeholder="Start typing…"><div class="row"><button class="ghost" onclick="newTest()">New Text</button></div><p class="result" id="out">Timer starts on your first key.</p></div>',
- """var sentences=['The quick brown fox jumps over the lazy dog near the river bank.','Sri Lanka is a beautiful island with green hills and golden beaches.','Practice typing every day and your speed will grow faster than you think.','A good keyboard and correct finger position make typing easy and fun.'];
+ """var sentences=['The quick brown fox jumps over the lazy dog near the river bank.','Good tools make everyday tasks faster, easier and more enjoyable for everyone.','Practice typing every day and your speed will grow faster than you think.','A good keyboard and correct finger position make typing easy and fun.'];
 var target='',startT=0;
 function newTest(){target=sentences[Math.floor(Math.random()*sentences.length)];$('text').textContent=target;$('inp').value='';startT=0;$('out').textContent='Timer starts on your first key.';$('inp').focus();}
 $('inp').addEventListener('input',function(){
@@ -154,7 +156,7 @@ function dec(){try{$('out').value=decodeURIComponent(escape(atob($('inp').value.
 
 tool("json-formatter","🧾","JSON Formatter & Validator","Developer & Text",
  "Format, beautify, minify and validate JSON online free.",
- '<div class="tool"><label>JSON</label><textarea id="inp" placeholder=\'{"name":"Kasun","tools":40}\'></textarea><div class="row"><button onclick="fmt(2)">Format</button><button onclick="fmt(0)">Minify</button><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy</button></div><p class="result" id="msg"></p><label>Result</label><textarea id="out" readonly></textarea></div>',
+ '<div class="tool"><label>JSON</label><textarea id="inp" placeholder=\'{"name":"Toolmint","tools":41}\'></textarea><div class="row"><button onclick="fmt(2)">Format</button><button onclick="fmt(0)">Minify</button><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy</button></div><p class="result" id="msg"></p><label>Result</label><textarea id="out" readonly></textarea></div>',
  """function fmt(sp){try{var o=JSON.parse($('inp').value);$('out').value=JSON.stringify(o,null,sp||undefined);
  $('msg').innerHTML='<span class="ok">✓ Valid JSON</span>';}
  catch(e){$('msg').innerHTML='<span class="bad">✗ Invalid: '+e.message+'</span>';$('out').value='';}}""")
@@ -297,9 +299,9 @@ tool("html-entity","&amp;","HTML Entity Encoder","Developer & Text",
 
 # ---------- CALCULATORS ----------
 tool("loan-calculator","🏦","Loan / EMI Calculator","Calculators",
- "Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).",
- '<div class="tool"><label>Loan amount (Rs.)</label><input type="number" id="amt" value="1000000"><label>Annual interest rate (%)</label><input type="number" id="rate" value="12" step="0.1"><label>Period (years)</label><input type="number" id="yrs" value="5" step="0.5"><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>',
- """function money(n){return 'Rs. '+n.toLocaleString('en-LK',{maximumFractionDigits:2});}
+ "Calculate monthly loan payment (EMI), total interest and total payment. Works for home, car and personal bank loans in any currency.",
+ '<div class="tool"><label>Loan amount ($)</label><input type="number" id="amt" value="1000000"><label>Annual interest rate (%)</label><input type="number" id="rate" value="12" step="0.1"><label>Period (years)</label><input type="number" id="yrs" value="5" step="0.5"><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>',
+ """function money(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:2});}
 function calc(){var P=+$('amt').value,r=+$('rate').value/1200,n=+$('yrs').value*12;
  if(!P||!n){$('out').textContent='Enter amount and period';return;}
  var emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
@@ -308,10 +310,10 @@ calc();""")
 
 tool("discount-calculator","🏷️","Discount Calculator","Calculators",
  "Calculate sale price after discount, how much you save, and reverse discount (original price).",
- '<div class="tool"><label>Original price (Rs.)</label><input type="number" id="price" value="5000"><label>Discount (%)</label><input type="number" id="pct" value="20"><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>',
+ '<div class="tool"><label>Original price ($)</label><input type="number" id="price" value="5000"><label>Discount (%)</label><input type="number" id="pct" value="20"><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>',
  """function calc(){var p=+$('price').value,d=+$('pct').value;
  var save=p*d/100,final=p-save;
- $('out').textContent='You pay: Rs. '+final.toLocaleString()+'\\nYou save: Rs. '+save.toLocaleString()+' ('+d+'% off)';}
+ $('out').textContent='You pay: $'+final.toLocaleString()+'\\nYou save: $'+save.toLocaleString()+' ('+d+'% off)';}
 calc();""")
 
 tool("percentage-calculator","%","Percentage Calculator","Calculators",
@@ -363,7 +365,7 @@ fill();calc();""")
 
 tool("currency-converter","💱","Currency Converter","Calculators",
  "Convert currencies with your own exchange rate — check today rate from your bank and enter it. No sign-up.",
- '<div class="tool"><p class="muted">Enter today\'s rate from your bank / Google (e.g. 1 USD = 300 LKR). Rates change daily, so we don\'t fake a live rate.</p><label>Amount</label><input type="number" id="amt" value="100"><div class="row"><div><label>From</label><select id="from"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>LKR</option></select></div><div><label>To</label><select id="to"><option>LKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div></div><label>Rate: 1 <span id="rf">USD</span> = <input type="number" id="rate" value="300" style="width:130px;display:inline-block"> <span id="rt">LKR</span></label><div class="row"><button onclick="calc()">Convert</button></div><p class="result" id="out"></p></div>',
+ '<div class="tool"><p class="muted">Enter today\'s rate from your bank / Google (e.g. 1 USD = 0.92 EUR). Rates change daily, so we don\'t fake a live rate.</p><label>Amount</label><input type="number" id="amt" value="100"><div class="row"><div><label>From</label><select id="from"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>JPY</option><option>CAD</option><option>CHF</option></select></div><div><label>To</label><select id="to"><option>EUR</option><option>USD</option><option>GBP</option><option>AUD</option><option>JPY</option><option>CAD</option><option>CHF</option></select></div></div><label>Rate: 1 <span id="rf">USD</span> = <input type="number" id="rate" value="0.92" step="0.0001" style="width:130px;display:inline-block"> <span id="rt">EUR</span></label><div class="row"><button onclick="calc()">Convert</button></div><p class="result" id="out"></p></div>',
  """function sync(){$('rf').textContent=$('from').value;$('rt').textContent=$('to').value;}
 $('from').onchange=sync;$('to').onchange=sync;
 function calc(){sync();var a=+$('amt').value,r=+$('rate').value;
@@ -379,27 +381,38 @@ function calc(){var a=new Date($('a').value),b=new Date($('b').value);
  var days=Math.round((b-a)/86400000);
  $('out').textContent='Difference: '+Math.abs(days).toLocaleString()+' days'+(days<0?' (end is before start)':'')+'\\n= '+(Math.abs(days)/7).toFixed(1)+' weeks\\n= ~'+(Math.abs(days)/30.44).toFixed(1)+' months\\nWorking days (Mon-Fri): '+(function(){var c=0,d=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));while(d<end){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)c++;}return c;})();}""")
 
-# ---------- SRI LANKA & IMAGES ----------
-tool("nic-checker","🇱🇰","NIC to Date of Birth Checker (Sri Lanka)","Images & Documents",
- "Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats.",
- '<div class="tool"><label>NIC number</label><input id="nic" placeholder="e.g. 198415602345 or 841560234V" style="text-transform:uppercase"><div class="row"><button onclick="check()">Check NIC</button></div><p class="result" id="out">Your NIC is checked only in your browser — it is never sent anywhere.</p></div>',
- """function check(){var nic=$('nic').value.trim().toUpperCase(),year,dayCode,serial='';
- if(/^\\d{12}$/.test(nic)){year=+nic.slice(0,4);dayCode=+nic.slice(4,7);serial=nic.slice(7,11);}
- else if(/^\\d{9}[VX]$/.test(nic)){year=1900+ +nic.slice(0,2);dayCode=+nic.slice(2,5);serial=nic.slice(5,9);}
- else{$('out').textContent='Invalid NIC format. Enter 12 digits, or 9 digits + V/X.';return;}
- var gender='Male';
- if(dayCode>500){gender='Female';dayCode-=500;}
- if(dayCode<1||dayCode>366){$('out').textContent='Invalid day code in NIC.';return;}
- var leap=(year%4===0&&year%100!==0)||year%400===0;
- var d=new Date(year,0,1);
- var offset=dayCode-1;
- if(!leap&&dayCode>59)offset-=1; // NIC day code counts Feb 29 every year
- d.setDate(d.getDate()+offset);
- var age=Math.floor((Date.now()-d)/31557600000);
- $('out').textContent='Date of birth: '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'\\nGender: '+gender+'\\nAge today: '+age+' years\\nBirth year: '+year+' | Day of year code: '+(gender==='Female'?dayCode+500:dayCode);}""")
+# ---------- IMAGES & DOCUMENTS ----------
+tool("stopwatch-timer","⏱️","Stopwatch & Timer","Calculators",
+ "Online stopwatch with lap times and a countdown timer with alarm. Accurate to hundredths of a second, free in your browser.",
+ '<div class="tool"><p class="result" id="disp" style="font-size:2.6rem;font-variant-numeric:tabular-nums;text-align:center">00:00.00</p><div class="row" style="justify-content:center"><button id="startBtn" onclick="toggle()">Start</button><button class="ghost" onclick="lap()">Lap</button><button class="ghost" onclick="resetSw()">Reset</button></div><p class="result" id="laps"></p><label>Countdown timer (minutes)</label><input type="number" id="mins" value="5" min="0" step="0.5"><div class="row"><button onclick="startTimer()">Start Timer</button><button class="ghost" onclick="stopTimer()">Stop</button></div><p class="result" id="tout"></p></div>',
+ """var t0=0,elapsed=0,raf=0,running=false,lapN=0,lastLap=0;
+function fmt(ms){var m=Math.floor(ms/60000),sec=Math.floor(ms%60000/1000),cs=Math.floor(ms%1000/10);
+ return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'.'+String(cs).padStart(2,'0');}
+function tick(){var now=elapsed+(running?Date.now()-t0:0);$('disp').textContent=fmt(now);
+ if(running)raf=requestAnimationFrame(tick);}
+function toggle(){if(running){elapsed+=Date.now()-t0;running=false;cancelAnimationFrame(raf);
+  $('startBtn').textContent='Start';tick();}
+ else{t0=Date.now();running=true;$('startBtn').textContent='Pause';tick();}}
+function lap(){var now=elapsed+(running?Date.now()-t0:0);if(!now)return;lapN++;
+ $('laps').textContent+='Lap '+lapN+': '+fmt(now)+'  (+'+fmt(now-lastLap)+')\\n';lastLap=now;}
+function resetSw(){running=false;elapsed=0;lapN=0;lastLap=0;cancelAnimationFrame(raf);
+ $('startBtn').textContent='Start';$('disp').textContent='00:00.00';$('laps').textContent='';}
+var timerInt=0,timerEnd=0;
+function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+ for(var i=0;i<3;i++){(function(i){var o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);o.frequency.value=880;
+  var t=ctx.currentTime+i*0.35;g.gain.setValueAtTime(0.25,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.32);})(i);}}catch(e){}}
+function startTimer(){stopTimer();var mins=+$('mins').value;if(!mins)return;
+ timerEnd=Date.now()+mins*60000;
+ timerInt=setInterval(function(){var left=timerEnd-Date.now();
+  if(left<=0){stopTimer();$('tout').textContent='Time up!';beep();return;}
+  $('tout').textContent='Remaining: '+fmt(left);},100);
+ $('tout').textContent='Remaining: '+fmt(mins*60000);}
+function stopTimer(){clearInterval(timerInt);timerInt=0;}""")
 
 tool("passport-photo","🪪","Passport Photo Maker (35×45 mm)","Images & Documents",
- "Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.",
+ "Make a 35x45mm passport / ID photo from your picture and download it. For passport, ID card and visa photos worldwide.",
  '<div class="tool"><label>Choose photo</label><input type="file" id="file" accept="image/*"><label>Zoom</label><input type="range" id="zoom" min="50" max="300" value="100"><div class="row"><button onclick="draw()">Preview</button><button class="ghost" onclick="dl()">Download 35×45mm JPG</button></div><canvas id="cv" width="413" height="531" style="border:1px solid var(--border);margin-top:16px;max-width:280px"></canvas><p class="muted">413×531 px = 35×45 mm at 300 DPI. Drag zoom until face fills the frame correctly.</p></div>',
  """var img=null;
 $('file').onchange=function(){var f=this.files[0];if(!f)return;
@@ -574,7 +587,7 @@ ICON_PATHS = {
  "unit-converter":'<path d="M4 7h13M13.5 3.5 17 7l-3.5 3.5M20 17H7M10.5 13.5 7 17l3.5 3.5"/>',
  "currency-converter":'<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.2c-.7-1-1.8-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.5-3.2-1.6"/>',
  "date-difference":'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h4"/>',
- "nic-checker":'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16.5c.6-1.4 1.4-2 2.5-2s1.9.6 2.5 2M14.5 9.5H18M14.5 13H18"/>',
+ "stopwatch-timer":'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 2.5h5M12 2.5V6"/>',
  "passport-photo":'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/>',
  "image-compressor":'<path d="M8 3v4a1 1 0 0 1-1 1H3M16 3v4a1 1 0 0 0 1 1h4M8 21v-4a1 1 0 0 0-1-1H3M16 21v-4a1 1 0 0 1 1-1h4"/><rect x="8" y="8" width="8" height="8" rx="1.5"/>',
  "image-resizer":'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
@@ -627,6 +640,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="{DOMAIN}{path}">
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{p}manifest.webmanifest">
@@ -639,6 +653,10 @@ def layout(title, desc, path, body, head="", depth=0):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{DOMAIN}{path}">
+<meta property="og:image" content="{DOMAIN}/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Toolmint","url":"{DOMAIN}/","description":"Free online tools that run in your browser: testers, calculators, image and PDF tools, developer utilities.","inLanguage":["en","es","fr","de","pt","hi","ar","ja"],"publisher":{{"@type":"Organization","name":"Toolmint","url":"{DOMAIN}/","logo":"{DOMAIN}/assets/icon-512.png"}}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -648,7 +666,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <body data-prefix="{p}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="{p}index.html" aria-label="Toolmint home"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
+<a class="logo" href="{p}index.html" aria-label="Toolmint home"><span class="mark">T</span><span class="logo-text">Toolmint</span></a>
 <span class="sp"></span>
 <nav class="nav-links" aria-label="Main">
 <a href="{p}index.html" data-i18n="all_tools">All Tools</a>
@@ -665,7 +683,7 @@ def layout(title, desc, path, body, head="", depth=0):
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand">
-<a class="logo" href="{p}index.html"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
+<a class="logo" href="{p}index.html"><span class="mark">T</span><span class="logo-text">Toolmint</span></a>
 <p><span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
 <p class="foot-badges"><span class="badge">{ui_icon("shield","ic ic-xs")}<span data-i18n="trust_noup">No uploads</span></span><span class="badge">{ui_icon("zap","ic ic-xs")}<span data-i18n="trust_instant">Instant results</span></span></p>
 </div>
@@ -675,10 +693,18 @@ def layout(title, desc, path, body, head="", depth=0):
 <li><a href="{p}index.html" data-i18n="home">Home</a></li>
 <li><a href="{p}about/" data-i18n="about">About</a></li>
 <li><a href="{p}privacy/" data-i18n="privacy">Privacy</a></li>
+<li><a href="{p}contact/" data-i18n="contact">Contact</a></li>
+<li><a href="{p}terms/" data-i18n="terms">Terms</a></li>
+<li><a href="{p}cookies/" data-i18n="cookies">Cookies</a></li>
+<li><a href="{p}disclaimer/" data-i18n="disclaimer">Disclaimer</a></li>
 </ul></nav>
 </div>
-<div class="foot-bar"><span>© {datetime.date.today().year} Toolmint</span><span data-i18n="made">Made in Sri Lanka</span></div>
+<div class="foot-bar"><span>© {datetime.date.today().year} Toolmint</span><span data-i18n="made">Made for everyone</span></div>
 </div></footer>
+<div id="cookieBar" class="cookie-bar" role="region" aria-label="Cookie consent" hidden>
+<p><span data-i18n="consent_text">We use cookies to improve your experience and, if ads are enabled, to show relevant advertising. By using Toolmint you agree to our</span> <a href="{p}cookies/" data-i18n="cookies">Cookies</a> <span data-i18n="consent_and">and</span> <a href="{p}privacy/" data-i18n="privacy">Privacy</a> <span data-i18n="consent_policy">policies.</span></p>
+<button id="cookieOk" type="button" data-i18n="consent_ok">Got it</button>
+</div>
 <div id="palette" class="palette" hidden role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="palette-backdrop" data-palette-close></div>
 <div class="palette-box">
@@ -725,8 +751,23 @@ for t in TOOLS:
 </script>"""
     d = os.path.join(ROOT, t["slug"]); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d,"index.html"),"w",encoding="utf-8") as f:
+        import json as _j
+        _ld = {"@context":"https://schema.org","@graph":[
+          {"@type":"WebApplication","name":t["name"],"url":DOMAIN+f"/{t['slug']}/",
+           "description":t["desc"],"applicationCategory":"UtilitiesApplication",
+           "operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript",
+           "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+           "isPartOf":{"@type":"WebSite","name":"Toolmint","url":DOMAIN+"/"}},
+          {"@type":"FAQPage","mainEntity":[
+            {"@type":"Question","name":f"How do I use {t['name']}?",
+             "acceptedAnswer":{"@type":"Answer","text":"Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay."}},
+            {"@type":"Question","name":f"Is {t['name']} free and private?",
+             "acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server."}},
+            {"@type":"Question","name":f"Does {t['name']} work on my phone?",
+             "acceptedAnswer":{"@type":"Answer","text":"Yes, it is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser."}}]}]}
+        _head = t["head"] + '<script type="application/ld+json">' + _j.dumps(_ld,ensure_ascii=False) + '</script>'
         f.write(layout(f"{t['name']} — Free Online Tool | Toolmint", t["desc"],
-                       f"/{t['slug']}/", body, head=t["head"], depth=1))
+                       f"/{t['slug']}/", body, head=_head, depth=1))
 
 # homepage
 sections = ""
@@ -765,44 +806,147 @@ home_body = f"""<div class="hero">
 
 with open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8") as f:
     f.write(layout("Toolmint — Free Online Tools | Testers, Calculators, PDF & Image Tools",
-        f"{len(TOOLS)} free online tools: keyboard tester, mic tester, loan calculator, NIC checker, image compressor, PDF merge, QR generator and more. No sign-up, private, mobile-friendly.",
+        f"{len(TOOLS)} free online tools: keyboard tester, mic tester, loan calculator, stopwatch, image compressor, PDF merge, QR generator and more. No sign-up, private, mobile-friendly.",
         "/", home_body))
 
-# about / privacy / 404
-for slug,title,desc,content in [
- ("about","About Toolmint","About Toolmint — free, private online tools made in Sri Lanka.",
+# about / privacy / contact / terms / cookies / disclaimer / 404
+LEGAL_UPDATED = datetime.date.today().strftime("%B %d, %Y")
+PAGES = [
+ ("about","About Toolmint","About Toolmint — 41 free, private online tools for everyone, worldwide. No sign-up, no uploads.",
   f"""<main class="wrap prose" id="main"><h1>About Toolmint</h1>
-  <p>Toolmint is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools such as the NIC date-of-birth checker.</p>
-  <p>Every tool runs directly in your browser. That means it is fast, it works without sign-up, and your files and text stay private on your own device.</p>
-  <p>Made in Sri Lanka, for the whole world.</p></main>"""),
- ("privacy","Privacy Policy | Toolmint","Toolmint privacy policy — tools run in your browser, files are never uploaded.",
-  """<main class="wrap prose" id="main"><h1>Privacy Policy</h1>
-  <p><strong>Your data stays on your device.</strong> All tools on Toolmint run locally in your web browser using JavaScript. Text you type, photos you open and PDF files you process are never uploaded to our servers.</p>
-  <h2>Cookies &amp; local storage</h2>
-  <p>We store only your dark/light theme preference in your browser's local storage. We do not use tracking cookies.</p>
-  <h2>Third-party services</h2>
-  <p>Some pages load open-source libraries (for QR codes and PDF processing) and fonts from public CDNs. If advertising or analytics are added in future, this policy will be updated before they are enabled.</p>
-  <h2>Contact</h2><p>Questions about privacy? Contact the site owner through the About page.</p></main>"""),
-]:
+  <p><strong>Toolmint</strong> is a free collection of {len(TOOLS)} everyday online tools that run directly in your web browser — device testers (keyboard, mouse, microphone, webcam, screen and speakers), calculators (loan, discount, age, BMI, currency and more), developer utilities (Base64, JSON formatter, QR code generator, password generator, hash and UUID generators), and image &amp; PDF tools (compressor, resizer, format converter, image-to-PDF, PDF merge &amp; split, passport photo maker).</p>
+  <h2>Who is Toolmint for?</h2>
+  <p>Everyone. Students checking a keyboard before an exam, office workers converting a PDF, developers formatting JSON, shoppers working out a discount, travellers converting currency — if you need a quick tool, Toolmint opens instantly on any phone, tablet or computer, in 8 languages, with no sign-up and nothing to install. You can also install Toolmint as an app and use it offline.</p>
+  <h2>Private by design</h2>
+  <p>Every tool runs locally in your browser using JavaScript. Text you type, photos you open and PDF files you process are <strong>never uploaded</strong> to our servers — we could not see them even if we wanted to. That makes Toolmint fast and genuinely private.</p>
+  <h2>Free forever</h2>
+  <p>All tools are completely free. To keep the site running, Toolmint may show advertising in the future; ads never change how the tools work and your files stay on your device either way.</p>
+  <h2>Contact</h2>
+  <p>Questions, feedback or a tool request? Visit our <a href="../contact/">Contact page</a> or email <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a>.</p>
+  <p>Made for everyone, everywhere in the world.</p></main>"""),
+ ("privacy","Privacy Policy | Toolmint","Toolmint privacy policy: tools run in your browser, files are never uploaded. Cookies, Google AdSense advertising cookies, and your choices explained.",
+  f"""<main class="wrap prose" id="main"><h1>Privacy Policy</h1>
+  <p><em>Last updated: {LEGAL_UPDATED}</em></p>
+  <p>This Privacy Policy explains what information Toolmint ("we", "us") collects when you use this website, why, and the choices you have.</p>
+  <h2>1. Your files and text stay on your device</h2>
+  <p><strong>All tools run locally in your web browser.</strong> Text you type, photos you open, and PDF or image files you process are never uploaded to our servers and are never seen, stored or shared by us. When you close the tab, that data is gone.</p>
+  <h2>2. Information we collect automatically</h2>
+  <p>Like most websites, our hosting provider may automatically log standard technical information when you visit: your IP address, browser type and version, device type, the pages you visit, and the date and time of your visit. This is used only to operate, secure and improve the website. We do not use this information to identify you personally.</p>
+  <h2>3. Cookies and local storage</h2>
+  <p>Toolmint itself stores only small preferences in your browser's local storage — your dark/light theme, your chosen language, and whether you dismissed the cookie notice. These never leave your device. See our <a href="../cookies/">Cookie Policy</a> for details.</p>
+  <h2>4. Advertising — Google AdSense</h2>
+  <p>Toolmint may display advertising served by <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and/or other websites. Google's use of advertising cookies (including the DoubleClick DART cookie) enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+  <p>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a>. For more information about how Google uses data, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
+  <h2>5. Third-party services</h2>
+  <p>Some pages load open-source libraries (for QR codes and PDF processing) and fonts from public content-delivery networks (CDNs). Those providers may receive your IP address as part of delivering the files, under their own privacy policies.</p>
+  <h2>6. Children's privacy</h2>
+  <p>Toolmint is a general-audience website and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+  <h2>7. Your rights and choices</h2>
+  <p>You can block or delete cookies in your browser settings at any time; the tools will still work. Depending on where you live (for example the EEA/UK under GDPR, or California under CCPA/CPRA), you may have rights to access, correct or delete personal data held about you, and to object to certain processing. Because our tools process everything on your device, we hold almost no personal data; for anything else, contact us and we will help.</p>
+  <h2>8. Changes to this policy</h2>
+  <p>We may update this Privacy Policy from time to time. Changes take effect when posted on this page, with the "Last updated" date revised above.</p>
+  <h2>9. Contact us</h2>
+  <p>Questions about this Privacy Policy? Email <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a> or use our <a href="../contact/">Contact page</a>.</p></main>"""),
+ ("contact","Contact Toolmint","Contact Toolmint — questions, feedback, bug reports and tool requests. We reply by email.",
+  f"""<main class="wrap prose" id="main"><h1>Contact Us</h1>
+  <p>We would love to hear from you — questions, feedback, bug reports, advertising enquiries, or a request for a new tool.</p>
+  <p><strong>Email:</strong> <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a></p>
+  <h2>Send a message</h2>
+  <p>Fill in the form below and your email app will open with the message ready to send. Nothing is submitted to our servers.</p>
+  <form id="contactForm" class="tool" aria-label="Contact form">
+  <label for="cName">Your name</label><input id="cName" type="text" autocomplete="name" required>
+  <label for="cEmail">Your email</label><input id="cEmail" type="email" autocomplete="email" required>
+  <label for="cSubject">Subject</label>
+  <select id="cSubject"><option>General question</option><option>Bug report</option><option>New tool request</option><option>Advertising</option><option>Privacy</option><option>Other</option></select>
+  <label for="cMsg">Message</label><textarea id="cMsg" rows="6" required></textarea>
+  <div class="row"><button type="submit">Send via Email</button></div>
+  </form>
+  <script>
+  document.getElementById('contactForm').addEventListener('submit',function(e){{e.preventDefault();
+   var subject='[Toolmint] '+document.getElementById('cSubject').value;
+   var NL=String.fromCharCode(10);var body='Name: '+document.getElementById('cName').value+NL+'Email: '+document.getElementById('cEmail').value+NL+NL+document.getElementById('cMsg').value;
+   window.location.href='mailto:{OWNER_EMAIL}?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}});
+  </script></main>"""),
+ ("terms","Terms of Service | Toolmint","Toolmint terms of service — free online tools provided as-is. Acceptable use, intellectual property and liability.",
+  f"""<main class="wrap prose" id="main"><h1>Terms of Service</h1>
+  <p><em>Last updated: {LEGAL_UPDATED}</em></p>
+  <p>By accessing or using Toolmint (the "Service"), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+  <h2>1. The Service</h2>
+  <p>Toolmint provides free online utility tools that run in your web browser. No account or sign-up is required. We may add, change or remove tools at any time without notice.</p>
+  <h2>2. Acceptable use</h2>
+  <p>You agree not to misuse the Service, including: attempting to disrupt or overload the website; using automated tools to scrape or attack the site; using the tools for unlawful purposes; or infringing the rights of others with content you process. You are responsible for the files and text you process with the tools.</p>
+  <h2>3. Your content</h2>
+  <p>Files and text you process stay on your device and remain entirely yours. We claim no ownership over anything you create with the tools, including converted images, PDFs, QR codes and generated passwords.</p>
+  <h2>4. Intellectual property</h2>
+  <p>The Toolmint name, design, text and code are owned by the site operator or its licensors and are protected by copyright and trademark law. You may not copy, redistribute or create a competing service from the site's content or code without permission. Open-source libraries used by some tools remain under their own licences.</p>
+  <h2>5. Advertising</h2>
+  <p>The Service may display third-party advertising (for example Google AdSense). We are not responsible for the content of third-party ads or for products and services offered by advertisers.</p>
+  <h2>6. Disclaimer of warranties</h2>
+  <p>The Service is provided <strong>"as is" and "as available"</strong>, without warranties of any kind, express or implied, including accuracy, fitness for a particular purpose, or uninterrupted availability. Calculator and converter results are estimates — always verify important figures independently.</p>
+  <h2>7. Limitation of liability</h2>
+  <p>To the maximum extent permitted by law, Toolmint and its operator shall not be liable for any indirect, incidental or consequential damages arising from your use of the Service.</p>
+  <h2>8. Changes</h2>
+  <p>We may update these Terms from time to time. Continued use of the Service after changes are posted means you accept the updated Terms.</p>
+  <h2>9. Contact</h2>
+  <p>Questions about these Terms? Email <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a>.</p></main>"""),
+ ("cookies","Cookie Policy | Toolmint","Toolmint cookie policy — what cookies and local storage we use, advertising cookies, and how to control them.",
+  f"""<main class="wrap prose" id="main"><h1>Cookie Policy</h1>
+  <p><em>Last updated: {LEGAL_UPDATED}</em></p>
+  <p>This Cookie Policy explains how Toolmint uses cookies and similar technologies, and how you can control them.</p>
+  <h2>What are cookies?</h2>
+  <p>Cookies are small text files stored on your device by websites you visit. Local storage is a similar browser feature that stores small amounts of data on your device.</p>
+  <h2>Cookies and storage we use</h2>
+  <p><strong>Essential preferences (local storage, set by Toolmint):</strong> your dark/light theme, your chosen language, and your cookie-notice dismissal. These are required for the site to remember your choices and contain no personal information.</p>
+  <p><strong>Advertising cookies (third-party):</strong> if advertising is enabled, Google AdSense and its partners may set cookies (including the DoubleClick DART cookie) to serve and measure ads, limit how often you see an ad, and personalise advertising based on your visits to this and other websites.</p>
+  <p><strong>Third-party content:</strong> fonts and open-source libraries loaded from public CDNs may set their own cookies or receive technical data under their own policies.</p>
+  <h2>How to control cookies</h2>
+  <p>You can block or delete cookies in your browser settings at any time — Toolmint's tools will continue to work. To opt out of personalised Google advertising, visit <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>; for other vendors, see <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a> and, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener" target="_blank">youronlinechoices.eu</a>.</p>
+  <h2>More information</h2>
+  <p>See our <a href="../privacy/">Privacy Policy</a> for how we handle data generally, or contact <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a>.</p></main>"""),
+ ("disclaimer","Disclaimer | Toolmint","Toolmint disclaimer — tools are provided as-is, results are estimates, verify important figures independently.",
+  f"""<main class="wrap prose" id="main"><h1>Disclaimer</h1>
+  <p><em>Last updated: {LEGAL_UPDATED}</em></p>
+  <p>The tools and information on Toolmint are provided free of charge, <strong>"as is"</strong>, for general informational and utility purposes only.</p>
+  <h2>Accuracy of results</h2>
+  <p>Calculators, converters and testers produce estimates based on the values you enter and the capabilities of your device and browser. Loan, discount, BMI, age, currency and unit-conversion results, device test results (keyboard, microphone, screen, speed and similar), and generated files may contain errors. <strong>Always verify important figures and decisions independently</strong> — Toolmint results are not financial, medical, legal or professional advice.</p>
+  <h2>External links and advertising</h2>
+  <p>Toolmint may link to third-party websites and may display third-party advertising. We do not control and are not responsible for the content, products or practices of third parties.</p>
+  <h2>Availability</h2>
+  <p>We aim to keep every tool working, but we do not guarantee uninterrupted availability or that results will be error-free. Tools may be changed or removed at any time.</p>
+  <h2>Contact</h2>
+  <p>Spotted an error? Please tell us via the <a href="../contact/">Contact page</a> or <a href="mailto:{OWNER_EMAIL}">{OWNER_EMAIL}</a> so we can fix it.</p></main>"""),
+]
+for slug,title,desc,content in PAGES:
     d=os.path.join(ROOT,slug);os.makedirs(d,exist_ok=True)
     with open(os.path.join(d,"index.html"),"w",encoding="utf-8") as f:
         f.write(layout(title,desc,f"/{slug}/",content,depth=1))
 
 with open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8") as f:
     f.write(layout("Page Not Found | Toolmint","This page does not exist.","/404",
-      '<main class="wrap" id="main" style="text-align:center;padding:80px 16px"><h1 class="grad" style="font-size:4.5rem;margin:0">404</h1><p class="muted">Sorry, this page does not exist.</p><p><a class="btn" href="index.html">Back to all tools</a></p></main>'))
+      '<main class="wrap" id="main" style="text-align:center;padding:80px 16px"><h1 class="grad" style="font-size:4.5rem;margin:0">404</h1><p class="muted">Sorry, this page does not exist or may have moved.</p><p><a class="btn" href="index.html">Back to all tools</a></p><p class="muted">Popular: <a href="keyboard-tester/">Keyboard Tester</a> · <a href="image-compressor/">Image Compressor</a> · <a href="pdf-tools/">PDF Merge &amp; Split</a> · <a href="qr-code-generator/">QR Code Generator</a> · <a href="stopwatch-timer/">Stopwatch &amp; Timer</a></p></main>'))
 
 # sitemap / robots / favicon / vercel / speedtest file
 today = datetime.date.today().isoformat()
-urls = ["/","/about/","/privacy/"] + [f"/{t['slug']}/" for t in TOOLS]
+urls = ["/","/about/","/privacy/","/contact/","/terms/","/cookies/","/disclaimer/"] + [f"/{t['slug']}/" for t in TOOLS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     sm += f"<url><loc>{DOMAIN}{u}</loc><lastmod>{today}</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+# ads.txt — TODO(owner): after AdSense approval, uncomment and replace pub-XXXXXXXXXXXXXXXX with your real publisher ID
+open(os.path.join(ROOT,"ads.txt"),"w").write(
+ "# Toolmint ads.txt\n"
+ "# TODO(owner): after Google AdSense approval, remove the leading '# ' on the next line\n"
+ "# and replace pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID.\n"
+ "# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n")
+open(os.path.join(ROOT,"humans.txt"),"w",encoding="utf-8").write(
+ "/* TEAM */\nSite: Toolmint — free online tools for everyone\nContact: "+OWNER_EMAIL+"\n\n"
+ "/* SITE */\nStandards: HTML5, CSS3, JavaScript (no framework)\n"
+ "Languages: English, Spanish, French, German, Portuguese, Hindi, Arabic, Japanese\n"
+ "Privacy: all tools run locally in your browser; files are never uploaded.\n")
 open(os.path.join(ROOT,"favicon.svg"),"w").write(
- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#g)"/><text x="50" y="70" font-size="58" font-family="Arial" font-weight="bold" fill="#fff" text-anchor="middle">K</text></svg>')
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#g)"/><text x="50" y="70" font-size="58" font-family="Arial" font-weight="bold" fill="#fff" text-anchor="middle">T</text></svg>')
 open(os.path.join(ROOT,"vercel.json"),"w").write(
  '{\n  "cleanUrls": true,\n  "trailingSlash": true,\n  "headers": [{"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}]}]\n}\n')
 # ~2MB test file for speed test (repeating pattern, compresses on wire if gzip; still a rough guide)
@@ -831,12 +975,12 @@ manifest = {
   ]
 }
 open(os.path.join(ROOT,"manifest.webmanifest"),"w").write(_json.dumps(manifest,indent=2))
-precache = ["./","index.html","404.html","about/","privacy/","assets/style.css","assets/app.js",
+precache = ["./","index.html","404.html","about/","privacy/","contact/","terms/","cookies/","disclaimer/","assets/style.css","assets/app.js",
             "assets/i18n.js","assets/palette.js","assets/icon-192.png","assets/icon-512.png","favicon.svg",
             "manifest.webmanifest"] + [t["slug"]+"/" for t in TOOLS]
 ver = _hashlib.md5((",".join(precache)+today+"".join(open(os.path.join(ROOT,"assets",f),encoding="utf-8",errors="ignore").read() for f in ["style.css","app.js","i18n.js","palette.js"])).encode()).hexdigest()[:10]
 sw = """// Toolmint service worker: cache-first static, network-first HTML
-var CACHE='kasun-tools-__VER__';
+var CACHE='toolmint-__VER__';
 var PRECACHE=__LIST__;
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
@@ -877,5 +1021,5 @@ self.addEventListener('fetch',function(e){
 """.replace("__VER__",ver).replace("__LIST__",_json.dumps(precache))
 open(os.path.join(ROOT,"sw.js"),"w").write(sw)
 
-print(f"Built {len(TOOLS)} tools + home/about/privacy/404")
+print(f"Built {len(TOOLS)} tools + home/legal pages/404")
 for t in TOOLS: print(" -", t["slug"])

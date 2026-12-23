@@ -50,3 +50,10 @@ Free tier is enough: static sites get generous free bandwidth, HTTPS included.
 - Internet speed test downloads `assets/speedtest.bin` (2 MB) from the same site,
   so it is a rough guide limited by hosting.
 - Currency converter uses a rate the visitor types in (no paid API, no fake rates).
+
+## AdSense / legal pages
+Privacy, About, Contact, Terms, Cookies and Disclaimer pages are included, plus
+ads.txt (placeholder — uncomment and insert real pub ID after approval),
+cookie consent banner, sitemap/robots, JSON-LD and security headers in firebase.json.
+TODO(owner): set OWNER_EMAIL in build.py to a real contact email, rebuild, and
+use a custom domain for AdSense (free subdomains are usually not eligible).

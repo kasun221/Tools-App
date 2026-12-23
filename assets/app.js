@@ -170,3 +170,15 @@ document.addEventListener('DOMContentLoaded',function(){
     if(e.key==='Escape'&&isOpen())close();
   });
 })();
+
+// cookie consent banner (dismissible, remembered)
+(function(){
+  var bar=document.getElementById('cookieBar'); if(!bar)return;
+  try{ if(localStorage.getItem('kt-consent')==='1') return; }catch(e){}
+  bar.hidden=false;
+  var ok=document.getElementById('cookieOk');
+  if(ok)ok.addEventListener('click',function(){
+    bar.hidden=true;
+    try{localStorage.setItem('kt-consent','1');}catch(e){}
+  });
+})();

@@ -1,0 +1,4 @@
+# Toolmint ads.txt
+# TODO(owner): after Google AdSense approval, remove the leading '# ' on the next line
+# and replace pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

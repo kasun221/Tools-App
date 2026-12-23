@@ -496,18 +496,19 @@ async function split(){var f=$('splitFile').files[0];
  $('out').textContent='Done — extracted '+idx.length+' of '+total+' pages.';}""",
  head='<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>')
 
-tool("sinhala-keyboard","🇱🇰","Sinhala Keyboard & Letter Picker","Images & Documents",
- "Type Sinhala letters online — click letters to build words and copy.",
- '<div class="tool"><label>Your Sinhala text</label><textarea id="out" placeholder="Click letters to type..."></textarea><div class="row"><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy Text</button><button class="ghost" onclick="back()">⌫ Backspace</button><button class="ghost" onclick="$(\'out\').value+=\' \'">Space</button><button class="ghost" onclick="$(\'out\').value=\'\'">Clear</button></div><div id="board" style="margin-top:16px"></div></div>',
- """var rows=['අ ආ ඇ ඈ ඉ ඊ උ ඌ ඍ එ ඒ ඐ ඔ ඕ ඖ අං අඃ',
-'ක ඛ ග ඝ ඞ ඟ ච ඡ ජ ඣ ඤ ට ඨ ඩ ඪ ණ ඬ ත ථ ද ධ න ඳ ප ඵ බ භ ම ඹ ය ර ල ව ශ ෂ ස හ ළ ෆ',
-'ා ැ ෑ ි ී ු ූ ෘ ෙ ේ ෛ ො ෝ ෞ ් ං ඃ ෲ',
-'0 1 2 3 4 5 6 7 8 9 . , ? !'];
+tool("emoji-picker","😀","Emoji Picker & Copy","Developer & Text",
+ "Pick emojis and copy them instantly — smileys, hearts, animals, food, travel and symbols.",
+ '<div class="tool"><label>Your emojis</label><textarea id="out" placeholder="Click emojis to add them..."></textarea><div class="row"><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy Emojis</button><button class="ghost" onclick="back()">⌫ Backspace</button><button class="ghost" onclick="$(\'out\').value=\'\'">Clear</button></div><div id="board" style="margin-top:16px"></div></div>',
+ """var rows=['😀 😁 😂 🤣 😊 😍 😘 😎 🤩 🥳 😴 🤔 🙄 😬 😭 😡 🥺 😇 🤯 🥰',
+'❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💯 ✨ ⭐ 🔥 🎉 🎁 🏆 👍 👎 👏 🙏',
+'🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦋 🐢',
+'🍎 🍌 🍇 🍓 🍕 🍔 🍟 🌮 🍣 🍩 🍰 ☕ 🍺 🥤 🍦 🍫 🍿 🧀 🥑 🍉',
+'🚗 ✈️ 🚀 🚢 🚲 🏠 🌍 🌙 ☀️ ⛈️ 🌈 ⚽ 🏀 🎸 🎮 📱 💻 📷 🎧 📚'];
 rows.forEach(function(r){var d=document.createElement('div');d.className='keys';
  r.split(' ').forEach(function(ch){var b=document.createElement('button');b.className='ghost';b.textContent=ch;
-  b.style.fontSize='1.15rem';b.onclick=function(){$('out').value+=ch;$('out').focus();};d.appendChild(b);});
+  b.style.fontSize='1.3rem';b.onclick=function(){$('out').value+=ch;$('out').focus();};d.appendChild(b);});
  $('board').appendChild(d);});
-function back(){var v=$('out').value;$('out').value=v.slice(0,-1);}""")
+function back(){var v=$('out').value;$('out').value=v.slice(0,-2);}""")
 
 tool("image-converter","🔄","Image Format Converter","Images & Documents",
  "Convert images between JPG, PNG and WebP formats online free, without uploading.",

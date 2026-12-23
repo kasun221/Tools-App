@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter &amp; Validator — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Format, beautify, minify and validate JSON online free.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/json-formatter/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="JSON Formatter &amp; Validator — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Format, beautify, minify and validate JSON online free.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Developer &amp; Text › JSON Formatter &amp; Validator</p>
+<h1>🧾 JSON Formatter &amp; Validator</h1>
+<p class="muted">Format, beautify, minify and validate JSON online free.</p>
+<div class="tool"><label>JSON</label><textarea id="inp" placeholder='{"name":"Kasun","tools":40}'></textarea><div class="row"><button onclick="fmt(2)">Format</button><button onclick="fmt(0)">Minify</button><button class="ghost" onclick="ktCopy($('out').value,this)">Copy</button></div><p class="result" id="msg"></p><label>Result</label><textarea id="out" readonly></textarea></div>
+<section class="faq">
+<h2>How to use JSON Formatter &amp; Validator</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. JSON Formatter &amp; Validator is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../base64/"><div class="ico">🔐</div><h3>Base64 Encode / Decode</h3><p>Encode text to Base64 or decode Base64 to text online. Supports Unicode / Sinhala text.</p></a><a class="card reveal" href="../url-encode/"><div class="ico">🔗</div><h3>URL Encode / Decode</h3><p>Encode or decode URLs and query strings online (percent-encoding).</p></a><a class="card reveal" href="../password-generator/"><div class="ico">🔑</div><h3>Strong Password Generator</h3><p>Generate strong random passwords with letters, numbers and symbols. Created on your device only.</p></a><a class="card reveal" href="../qr-code-generator/"><div class="ico">📱</div><h3>QR Code Generator</h3><p>Create QR codes for links, text, Wi-Fi and phone numbers. Download as PNG, free.</p></a></div>
+</main>
+<script>
+function fmt(sp){try{var o=JSON.parse($('inp').value);$('out').value=JSON.stringify(o,null,sp||undefined);
+ $('msg').innerHTML='<span class="ok">✓ Valid JSON</span>';}
+ catch(e){$('msg').innerHTML='<span class="bad">✗ Invalid: '+e.message+'</span>';$('out').value='';}}
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

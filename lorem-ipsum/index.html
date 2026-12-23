@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorem Ipsum Generator — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Generate placeholder Lorem Ipsum text — paragraphs, sentences or words.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/lorem-ipsum/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Lorem Ipsum Generator — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Generate placeholder Lorem Ipsum text — paragraphs, sentences or words.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Developer &amp; Text › Lorem Ipsum Generator</p>
+<h1>📄 Lorem Ipsum Generator</h1>
+<p class="muted">Generate placeholder Lorem Ipsum text — paragraphs, sentences or words.</p>
+<div class="tool"><div class="row"><div><label>Amount</label><input type="number" id="n" value="3" min="1" max="50"></div><div><label>Type</label><select id="type"><option value="p">Paragraphs</option><option value="s">Sentences</option><option value="w">Words</option></select></div></div><div class="row"><button onclick="gen()">Generate</button><button class="ghost" onclick="ktCopy($('out').value,this)">Copy</button></div><label>Result</label><textarea id="out" readonly style="min-height:180px"></textarea></div>
+<section class="faq">
+<h2>How to use Lorem Ipsum Generator</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Lorem Ipsum Generator is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../base64/"><div class="ico">🔐</div><h3>Base64 Encode / Decode</h3><p>Encode text to Base64 or decode Base64 to text online. Supports Unicode / Sinhala text.</p></a><a class="card reveal" href="../json-formatter/"><div class="ico">🧾</div><h3>JSON Formatter &amp; Validator</h3><p>Format, beautify, minify and validate JSON online free.</p></a><a class="card reveal" href="../url-encode/"><div class="ico">🔗</div><h3>URL Encode / Decode</h3><p>Encode or decode URLs and query strings online (percent-encoding).</p></a><a class="card reveal" href="../password-generator/"><div class="ico">🔑</div><h3>Strong Password Generator</h3><p>Generate strong random passwords with letters, numbers and symbols. Created on your device only.</p></a></div>
+</main>
+<script>
+var W='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function sent(){var n=6+Math.floor(Math.random()*10),s=[];for(var i=0;i<n;i++)s.push(rnd(W));
+ s=s.join(' ');return s[0].toUpperCase()+s.slice(1)+'.';}
+function gen(){var n=+$('n').value,t=$('type').value,out=[];
+ if(t==='w'){for(var i=0;i<n;i++)out.push(rnd(W));$('out').value=out.join(' ');}
+ else if(t==='s'){for(var i=0;i<n;i++)out.push(sent());$('out').value=out.join(' ');}
+ else{for(var i=0;i<n;i++){var p=[];for(var j=0;j<5;j++)p.push(sent());out.push(p.join(' '));}$('out').value=out.join('\n\n');}}
+gen();
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

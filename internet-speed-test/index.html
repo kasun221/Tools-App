@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Speed &amp; Ping Test — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Quick ping/latency and download speed test in your browser. No app needed.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/internet-speed-test/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Internet Speed &amp; Ping Test — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Quick ping/latency and download speed test in your browser. No app needed.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Testers › Internet Speed &amp; Ping Test</p>
+<h1>🌐 Internet Speed &amp; Ping Test</h1>
+<p class="muted">Quick ping/latency and download speed test in your browser. No app needed.</p>
+<div class="tool"><div class="row"><button onclick="runSpeed()">Start Test</button></div><p class="result" id="out">Measures latency to this site and download speed using a test file from this site. For a full result use your ISP speed test too.</p></div>
+<section class="faq">
+<h2>How to use Internet Speed &amp; Ping Test</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Internet Speed &amp; Ping Test is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../keyboard-tester/"><div class="ico">⌨️</div><h3>Keyboard Tester</h3><p>Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.</p></a><a class="card reveal" href="../mouse-tester/"><div class="ico">🖱️</div><h3>Mouse Tester &amp; CPS Test</h3><p>Test mouse buttons, scroll wheel and click speed (CPS) online free. Check double-click problems.</p></a><a class="card reveal" href="../mic-tester/"><div class="ico">🎤</div><h3>Microphone Tester</h3><p>Test your microphone online. See live volume level and record/play back your voice. Nothing is uploaded.</p></a><a class="card reveal" href="../webcam-tester/"><div class="ico">📷</div><h3>Webcam Tester</h3><p>Test your webcam / camera online free. Check video quality and take a snapshot. Nothing is uploaded.</p></a></div>
+</main>
+<script>
+async function runSpeed(){$('out').textContent='Testing ping…';
+ var pings=[];
+ for(var i=0;i<5;i++){var t=performance.now();
+  await fetch('../assets/style.css?x='+Math.random(),{cache:'no-store'});
+  pings.push(performance.now()-t);}
+ pings.sort(function(a,b){return a-b;});
+ var ping=pings[Math.floor(pings.length/2)];
+ $('out').textContent='Ping (median): '+ping.toFixed(0)+' ms\nTesting download…';
+ var start=performance.now(),bytes=0;
+ var res=await fetch('../assets/speedtest.txt?x='+Math.random(),{cache:'no-store'});
+ var reader=res.body.getReader();
+ while(true){var r=await reader.read();if(r.done)break;bytes+=r.value.length;}
+ var secs=(performance.now()-start)/1000;
+ var mbps=bytes*8/secs/1e6;
+ $('out').textContent='Ping (median): '+ping.toFixed(0)+' ms\nDownload: '+mbps.toFixed(2)+' Mbps ('+(bytes/1048576).toFixed(1)+' MB in '+secs.toFixed(1)+'s)\nNote: limited by this site hosting; treat as a rough guide.';}
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

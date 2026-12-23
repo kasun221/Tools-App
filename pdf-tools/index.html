@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Merge &amp; Split — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Merge PDF files into one, or extract pages from a PDF. Works in your browser — files never leave your device.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/pdf-tools/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="PDF Merge &amp; Split — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Merge PDF files into one, or extract pages from a PDF. Works in your browser — files never leave your device.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Sri Lanka &amp; Images › PDF Merge &amp; Split</p>
+<h1>📕 PDF Merge &amp; Split</h1>
+<p class="muted">Merge PDF files into one, or extract pages from a PDF. Works in your browser — files never leave your device.</p>
+<div class="tool"><label>Merge: choose 2+ PDF files</label><input type="file" id="mergeFiles" accept="application/pdf" multiple><div class="row"><button onclick="merge()">Merge PDFs</button></div><hr style="border-color:var(--border)"><label>Split: choose 1 PDF</label><input type="file" id="splitFile" accept="application/pdf"><label>Pages to extract (e.g. 1,3,5-7 — empty = all pages as separate files is not supported, use range)</label><input id="pages" placeholder="1-3"><div class="row"><button onclick="split()">Extract Pages</button></div><p class="result" id="out"></p></div>
+<section class="faq">
+<h2>How to use PDF Merge &amp; Split</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. PDF Merge &amp; Split is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../nic-checker/"><div class="ico">🇱🇰</div><h3>NIC to Date of Birth Checker (Sri Lanka)</h3><p>Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats. හැඳුනුම්පත් අංකයෙන් උපන් දිනය.</p></a><a class="card reveal" href="../passport-photo/"><div class="ico">🪪</div><h3>Passport Photo Maker (35×45 mm)</h3><p>Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.</p></a><a class="card reveal" href="../image-compressor/"><div class="ico">🗜️</div><h3>Image Compressor</h3><p>Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.</p></a><a class="card reveal" href="../image-resizer/"><div class="ico">↔️</div><h3>Image Resizer</h3><p>Resize images to exact width and height in pixels, download as JPG or PNG. Free and private.</p></a></div>
+</main>
+<script>
+async function merge(){var files=$('mergeFiles').files;
+ if(files.length<2){$('out').textContent='Choose at least 2 PDF files';return;}
+ $('out').textContent='Merging…';
+ var out=await PDFLib.PDFDocument.create();
+ for(var f of files){var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+  var copied=await out.copyPages(doc,doc.getPageIndices());
+  copied.forEach(function(p){out.addPage(p);});}
+ var bytes=await out.save();
+ ktDownload(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');
+ $('out').textContent='Done — merged '+files.length+' files, '+out.getPageCount()+' pages.';}
+async function split(){var f=$('splitFile').files[0];
+ if(!f){$('out').textContent='Choose a PDF file';return;}
+ var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+ var total=doc.getPageCount(),idx=[];
+ var spec=$('pages').value.trim();
+ if(!spec)idx=doc.getPageIndices();
+ else spec.split(',').forEach(function(part){part=part.trim();
+  if(part.includes('-')){var ab=part.split('-'),a=+ab[0],b=+ab[1];
+   for(var i=a;i<=b;i++)if(i>=1&&i<=total)idx.push(i-1);}
+  else if(+part>=1&&+part<=total)idx.push(+part-1);});
+ if(!idx.length){$('out').textContent='No valid pages. This PDF has '+total+' pages.';return;}
+ var out=await PDFLib.PDFDocument.create();
+ var copied=await out.copyPages(doc,idx);
+ copied.forEach(function(p){out.addPage(p);});
+ var bytes=await out.save();
+ ktDownload(new Blob([bytes],{type:'application/pdf'}),'extracted-pages.pdf');
+ $('out').textContent='Done — extracted '+idx.length+' of '+total+' pages.';}
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

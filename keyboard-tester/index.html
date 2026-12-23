@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Tester — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/keyboard-tester/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Keyboard Tester — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Testers › Keyboard Tester</p>
+<h1>⌨️ Keyboard Tester</h1>
+<p class="muted">Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.</p>
+<div class="tool"><p class="muted">Click here, then press keys on your keyboard. Tested keys turn green.</p><div class="big" id="last">Press a key…</div><div class="keys" id="keys"></div><div class="row"><button class="ghost" onclick="location.reload()">Reset</button></div><p class="result" id="count">0 keys tested</p></div>
+<section class="faq">
+<h2>How to use Keyboard Tester</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Keyboard Tester is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../mouse-tester/"><div class="ico">🖱️</div><h3>Mouse Tester &amp; CPS Test</h3><p>Test mouse buttons, scroll wheel and click speed (CPS) online free. Check double-click problems.</p></a><a class="card reveal" href="../mic-tester/"><div class="ico">🎤</div><h3>Microphone Tester</h3><p>Test your microphone online. See live volume level and record/play back your voice. Nothing is uploaded.</p></a><a class="card reveal" href="../webcam-tester/"><div class="ico">📷</div><h3>Webcam Tester</h3><p>Test your webcam / camera online free. Check video quality and take a snapshot. Nothing is uploaded.</p></a><a class="card reveal" href="../screen-test/"><div class="ico">🖥️</div><h3>Screen Dead Pixel &amp; Colour Test</h3><p>Check your screen for dead pixels, stuck pixels and backlight bleed with full-screen colours.</p></a></div>
+</main>
+<script>
+var tested={};
+['Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','`','1','2','3','4','5','6','7','8','9','0','-','=','Backspace','Tab','Q','W','E','R','T','Y','U','I','O','P','[',']','\\','CapsLock','A','S','D','F','G','H','J','K','L',';','Enter','Shift','Z','X','C','V','B','N','M',',','.','/','Control','Alt',' ','ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].forEach(function(k){
+ var d=document.createElement('div');d.className='key';d.id='k-'+k.replace(/[^a-zA-Z0-9]/g,'_');d.textContent=k===' '?'Space':k;$('keys').appendChild(d);});
+document.addEventListener('keydown',function(e){
+ var k=e.key.length===1?e.key.toUpperCase():e.key;
+ $('last').textContent='Key: '+k+'  (code: '+e.code+')';
+ var el=$('k-'+k.replace(/[^a-zA-Z0-9]/g,'_'));
+ if(el&&!tested[k]){tested[k]=1;el.classList.add('hit');}
+ $('count').textContent=Object.keys(tested).length+' keys tested';
+ if([' ','Tab','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();
+});
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/image-compressor/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Image Compressor — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Sri Lanka &amp; Images › Image Compressor</p>
+<h1>🗜️ Image Compressor</h1>
+<p class="muted">Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.</p>
+<div class="tool"><label>Choose image</label><input type="file" id="file" accept="image/*"><label>Quality: <span id="qv">70</span>%</label><input type="range" id="q" min="10" max="95" value="70" oninput="$('qv').textContent=this.value"><label>Max width (px, 0 = original)</label><input type="number" id="mw" value="1600"><div class="row"><button onclick="comp()">Compress & Download</button></div><p class="result" id="out"></p><img id="prev" class="preview" alt=""></div>
+<section class="faq">
+<h2>How to use Image Compressor</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Image Compressor is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../nic-checker/"><div class="ico">🇱🇰</div><h3>NIC to Date of Birth Checker (Sri Lanka)</h3><p>Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats. හැඳුනුම්පත් අංකයෙන් උපන් දිනය.</p></a><a class="card reveal" href="../passport-photo/"><div class="ico">🪪</div><h3>Passport Photo Maker (35×45 mm)</h3><p>Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.</p></a><a class="card reveal" href="../image-resizer/"><div class="ico">↔️</div><h3>Image Resizer</h3><p>Resize images to exact width and height in pixels, download as JPG or PNG. Free and private.</p></a><a class="card reveal" href="../image-to-pdf/"><div class="ico">🖼️</div><h3>Image to PDF Converter</h3><p>Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.</p></a></div>
+</main>
+<script>
+var file=null;
+$('file').onchange=function(){file=this.files[0];
+ if(file)$('out').textContent='Original: '+(file.size/1024).toFixed(0)+' KB';};
+function comp(){if(!file){$('out').textContent='Choose an image first';return;}
+ var img=new Image();img.onload=function(){
+  var mw=+$('mw').value||img.width,scale=Math.min(1,mw/img.width);
+  var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  c.toBlob(function(b){$('prev').src=URL.createObjectURL(b);
+   $('out').textContent='Original: '+(file.size/1024).toFixed(0)+' KB → Compressed: '+(b.size/1024).toFixed(0)+' KB ('+Math.round((1-b.size/file.size)*100)+'% smaller)';
+   ktDownload(b,'compressed.jpg');},'image/jpeg',+$('q').value/100);};
+ img.src=URL.createObjectURL(file);}
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

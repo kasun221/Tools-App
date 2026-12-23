@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Maker (35×45 mm) — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/passport-photo/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Passport Photo Maker (35×45 mm) — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Sri Lanka &amp; Images › Passport Photo Maker (35×45 mm)</p>
+<h1>🪪 Passport Photo Maker (35×45 mm)</h1>
+<p class="muted">Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.</p>
+<div class="tool"><label>Choose photo</label><input type="file" id="file" accept="image/*"><label>Zoom</label><input type="range" id="zoom" min="50" max="300" value="100"><div class="row"><button onclick="draw()">Preview</button><button class="ghost" onclick="dl()">Download 35×45mm JPG</button></div><canvas id="cv" width="413" height="531" style="border:1px solid var(--border);margin-top:16px;max-width:280px"></canvas><p class="muted">413×531 px = 35×45 mm at 300 DPI. Drag zoom until face fills the frame correctly.</p></div>
+<section class="faq">
+<h2>How to use Passport Photo Maker (35×45 mm)</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Passport Photo Maker (35×45 mm) is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../nic-checker/"><div class="ico">🇱🇰</div><h3>NIC to Date of Birth Checker (Sri Lanka)</h3><p>Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats. හැඳුනුම්පත් අංකයෙන් උපන් දිනය.</p></a><a class="card reveal" href="../image-compressor/"><div class="ico">🗜️</div><h3>Image Compressor</h3><p>Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.</p></a><a class="card reveal" href="../image-resizer/"><div class="ico">↔️</div><h3>Image Resizer</h3><p>Resize images to exact width and height in pixels, download as JPG or PNG. Free and private.</p></a><a class="card reveal" href="../image-to-pdf/"><div class="ico">🖼️</div><h3>Image to PDF Converter</h3><p>Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.</p></a></div>
+</main>
+<script>
+var img=null;
+$('file').onchange=function(){var f=this.files[0];if(!f)return;
+ img=new Image();img.onload=draw;img.src=URL.createObjectURL(f);};
+$('zoom').oninput=draw;
+function draw(){var c=$('cv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,413,531);
+ if(!img)return;
+ var scale=Math.max(413/img.width,531/img.height)*($('zoom').value/100);
+ var w=img.width*scale,h=img.height*scale;
+ x.drawImage(img,(413-w)/2,(531-h)/2,w,h);}
+function dl(){$('cv').toBlob(function(b){ktDownload(b,'passport-photo-35x45.jpg');},'image/jpeg',0.95);}
+draw();
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Percentage of a number, percentage increase/decrease, and what percent one number is of another.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/percentage-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Percentage Calculator — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Percentage of a number, percentage increase/decrease, and what percent one number is of another.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Calculators › Percentage Calculator</p>
+<h1>% Percentage Calculator</h1>
+<p class="muted">Percentage of a number, percentage increase/decrease, and what percent one number is of another.</p>
+<div class="tool"><label>What is <input type="number" id="a" value="20" style="width:90px;display:inline-block"> % of <input type="number" id="b" value="5000" style="width:130px;display:inline-block"> ?</label><label><input type="number" id="c" value="250" style="width:130px;display:inline-block"> is what % of <input type="number" id="d" value="5000" style="width:130px;display:inline-block"> ?</label><label>Change from <input type="number" id="e" value="4000" style="width:130px;display:inline-block"> to <input type="number" id="f" value="5000" style="width:130px;display:inline-block"></label><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>
+<section class="faq">
+<h2>How to use Percentage Calculator</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Percentage Calculator is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../loan-calculator/"><div class="ico">🏦</div><h3>Loan / EMI Calculator</h3><p>Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).</p></a><a class="card reveal" href="../discount-calculator/"><div class="ico">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale price after discount, how much you save, and reverse discount (original price).</p></a><a class="card reveal" href="../age-calculator/"><div class="ico">🎂</div><h3>Age Calculator</h3><p>Calculate exact age in years, months and days from date of birth. උපන් දිනයෙන් වයස ගණනය කරන්න.</p></a><a class="card reveal" href="../bmi-calculator/"><div class="ico">⚖️</div><h3>BMI Calculator</h3><p>Calculate Body Mass Index (BMI) from height and weight, with health category.</p></a></div>
+</main>
+<script>
+function calc(){var a=+$('a').value,b=+$('b').value,c=+$('c').value,d=+$('d').value,e=+$('e').value,f=+$('f').value;
+ $('out').textContent=a+'% of '+b+' = '+(a/100*b).toLocaleString()+'\n'+c+' is '+(d?(c/d*100).toFixed(2):'-')+'% of '+d+'\nChange '+e+' → '+f+': '+(e?(((f-e)/e*100).toFixed(2)):'-')+'% ('+(f>=e?'increase':'decrease')+')';}
+calc();
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

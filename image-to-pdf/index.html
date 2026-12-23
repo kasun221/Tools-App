@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to PDF Converter — Free Online Tool | Kasun Tools</title>
+<meta name="description" content="Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.">
+<link rel="canonical" href="https://kasun221.github.io/Tools-App/image-to-pdf/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Image to PDF Converter — Free Online Tool | Kasun Tools">
+<meta property="og:description" content="Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<span class="sp"></span>
+<a href="../index.html">All Tools</a>
+<a href="../about/">About</a>
+<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> › Sri Lanka &amp; Images › Image to PDF Converter</p>
+<h1>🖼️ Image to PDF Converter</h1>
+<p class="muted">Convert JPG/PNG images to a PDF file online free. Add many photos, one per page. No upload.</p>
+<div class="tool"><label>Choose images</label><input type="file" id="file" accept="image/*" multiple><div class="row"><button onclick="make()">Make PDF</button></div><p class="result" id="out">Select one or more images.</p></div>
+<section class="faq">
+<h2>How to use Image to PDF Converter</h2>
+<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2>Is it free and private?</h2>
+<p>Yes. Image to PDF Converter is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2>Does it work on my phone?</h2>
+<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+</section>
+<h2>Related tools</h2>
+<div class="grid"><a class="card reveal" href="../nic-checker/"><div class="ico">🇱🇰</div><h3>NIC to Date of Birth Checker (Sri Lanka)</h3><p>Find date of birth and gender from a Sri Lankan NIC number — old 9-digit and new 12-digit formats. හැඳුනුම්පත් අංකයෙන් උපන් දිනය.</p></a><a class="card reveal" href="../passport-photo/"><div class="ico">🪪</div><h3>Passport Photo Maker (35×45 mm)</h3><p>Make a 35x45mm passport / ID photo from your picture and download it. For Sri Lanka passport, NIC and visa photos.</p></a><a class="card reveal" href="../image-compressor/"><div class="ico">🗜️</div><h3>Image Compressor</h3><p>Compress JPG/PNG images to smaller file size online, free, without uploading. Reduce photo size for forms and WhatsApp.</p></a><a class="card reveal" href="../image-resizer/"><div class="ico">↔️</div><h3>Image Resizer</h3><p>Resize images to exact width and height in pixels, download as JPG or PNG. Free and private.</p></a></div>
+</main>
+<script>
+async function make(){var files=$('file').files;
+ if(!files.length){$('out').textContent='Choose images first';return;}
+ $('out').textContent='Making PDF…';
+ var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+ for(var i=0;i<files.length;i++){
+  var url=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result);};r.readAsDataURL(files[i]);});
+  var img=await new Promise(function(res){var im=new Image();im.onload=function(){res(im);};im.src=url;});
+  if(i>0)doc.addPage();
+  var scale=Math.min(190/img.width,277/img.height);
+  var w=img.width*scale,h=img.height*scale;
+  doc.addImage(url,'JPEG',(210-w)/2,(297-h)/2,w,h);}
+ doc.save('images.pdf');
+ $('out').textContent='Done — PDF with '+files.length+' page(s) downloaded.';}
+</script>
+<footer class="site"><div class="wrap">
+<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
+<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -7,12 +7,19 @@
 <meta name="description" content="Kasun Tools privacy policy — tools run in your browser, files are never uploaded.">
 <link rel="canonical" href="https://kasun221.github.io/Tools-App/privacy/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:title" content="Privacy Policy | Kasun Tools">
 <meta property="og:description" content="Kasun Tools privacy policy — tools run in your browser, files are never uploaded.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
@@ -20,8 +27,12 @@
 <header class="site"><div class="wrap nav">
 <a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
 <span class="sp"></span>
-<a href="../index.html">All Tools</a>
-<a href="../about/">About</a>
+<a href="../index.html" data-i18n="all_tools">All Tools</a>
+<a href="../about/" data-i18n="about">About</a>
+<select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
+<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+</select>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
 <button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
 </div></header>
 <main class="wrap"><h1>Privacy Policy</h1>
@@ -32,10 +43,12 @@
   <p>Some pages load open-source libraries (for QR codes and PDF processing) and fonts from public CDNs. If advertising or analytics are added in future, this policy will be updated before they are enabled.</p>
   <h2>Contact</h2><p>Questions about privacy? Contact the site owner through the About page.</p></main>
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
-<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
-<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p><a href="../index.html" data-i18n="home">Home</a> · <a href="../about/" data-i18n="about">About</a> · <a href="../privacy/" data-i18n="privacy">Privacy</a></p>
+<p>© 2026 Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
 </div></footer>
 <script src="../assets/app.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script>
 </body>
 </html>

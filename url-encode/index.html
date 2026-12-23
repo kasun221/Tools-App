@@ -7,12 +7,19 @@
 <meta name="description" content="Encode or decode URLs and query strings online (percent-encoding).">
 <link rel="canonical" href="https://kasun221.github.io/Tools-App/url-encode/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:title" content="URL Encode / Decode — Free Online Tool | Kasun Tools">
 <meta property="og:description" content="Encode or decode URLs and query strings online (percent-encoding).">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
@@ -20,35 +27,41 @@
 <header class="site"><div class="wrap nav">
 <a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
 <span class="sp"></span>
-<a href="../index.html">All Tools</a>
-<a href="../about/">About</a>
+<a href="../index.html" data-i18n="all_tools">All Tools</a>
+<a href="../about/" data-i18n="about">About</a>
+<select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
+<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+</select>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
 <button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
 </div></header>
 <main class="wrap">
-<p class="crumbs"><a href="../index.html">Home</a> › Developer &amp; Text › URL Encode / Decode</p>
-<h1>🔗 URL Encode / Decode</h1>
-<p class="muted">Encode or decode URLs and query strings online (percent-encoding).</p>
+<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a> › <span data-i18n-cat="Developer &amp; Text">Developer &amp; Text</span> › <span data-tool="url-encode" data-part="name">URL Encode / Decode</span></p>
+<h1>🔗 <span data-tool="url-encode" data-part="name">URL Encode / Decode</span></h1>
+<p class="muted" data-tool="url-encode" data-part="desc">Encode or decode URLs and query strings online (percent-encoding).</p>
 <div class="tool"><label>Text / URL</label><textarea id="inp"></textarea><div class="row"><button onclick="run(1)">Encode</button><button onclick="run(0)">Decode</button><button class="ghost" onclick="ktCopy($('out').value,this)">Copy</button></div><label>Result</label><textarea id="out" readonly></textarea></div>
 <section class="faq">
-<h2>How to use URL Encode / Decode</h2>
-<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
-<h2>Is it free and private?</h2>
-<p>Yes. URL Encode / Decode is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
-<h2>Does it work on my phone?</h2>
-<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+<h2 data-i18n="faq_how" data-name-slug="url-encode">How to use URL Encode / Decode</h2>
+<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2 data-i18n="faq_free">Is it free and private?</h2>
+<p data-i18n="faq_free_p" data-name-slug="url-encode">Yes. URL Encode / Decode is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2 data-i18n="faq_phone">Does it work on my phone?</h2>
+<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
 </section>
-<h2>Related tools</h2>
-<div class="grid"><a class="card reveal" href="../base64/"><div class="ico">🔐</div><h3>Base64 Encode / Decode</h3><p>Encode text to Base64 or decode Base64 to text online. Supports Unicode / Sinhala text.</p></a><a class="card reveal" href="../json-formatter/"><div class="ico">🧾</div><h3>JSON Formatter &amp; Validator</h3><p>Format, beautify, minify and validate JSON online free.</p></a><a class="card reveal" href="../password-generator/"><div class="ico">🔑</div><h3>Strong Password Generator</h3><p>Generate strong random passwords with letters, numbers and symbols. Created on your device only.</p></a><a class="card reveal" href="../qr-code-generator/"><div class="ico">📱</div><h3>QR Code Generator</h3><p>Create QR codes for links, text, Wi-Fi and phone numbers. Download as PNG, free.</p></a></div>
+<h2 data-i18n="related">Related tools</h2>
+<div class="grid"><a class="card reveal" href="../base64/"><div class="ico">🔐</div><h3 data-tool="base64" data-part="name">Base64 Encode / Decode</h3><p data-tool="base64" data-part="desc">Encode text to Base64 or decode Base64 to text online. Supports Unicode text.</p></a><a class="card reveal" href="../json-formatter/"><div class="ico">🧾</div><h3 data-tool="json-formatter" data-part="name">JSON Formatter &amp; Validator</h3><p data-tool="json-formatter" data-part="desc">Format, beautify, minify and validate JSON online free.</p></a><a class="card reveal" href="../password-generator/"><div class="ico">🔑</div><h3 data-tool="password-generator" data-part="name">Strong Password Generator</h3><p data-tool="password-generator" data-part="desc">Generate strong random passwords with letters, numbers and symbols. Created on your device only.</p></a><a class="card reveal" href="../qr-code-generator/"><div class="ico">📱</div><h3 data-tool="qr-code-generator" data-part="name">QR Code Generator</h3><p data-tool="qr-code-generator" data-part="desc">Create QR codes for links, text, Wi-Fi and phone numbers. Download as PNG, free.</p></a></div>
 </main>
 <script>
 function run(enc){try{$('out').value=enc?encodeURIComponent($('inp').value):decodeURIComponent($('inp').value);}
  catch(e){$('out').value='Error: '+e.message;}}
 </script>
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
-<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
-<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p><a href="../index.html" data-i18n="home">Home</a> · <a href="../about/" data-i18n="about">About</a> · <a href="../privacy/" data-i18n="privacy">Privacy</a></p>
+<p>© 2026 Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
 </div></footer>
 <script src="../assets/app.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script>
 </body>
 </html>

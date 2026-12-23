@@ -47,3 +47,26 @@ document.addEventListener('DOMContentLoaded',function(){
   },{threshold:0.08});
   els.forEach(function(e){io.observe(e);});
 });
+
+// PWA install prompt
+(function(){
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    var b=document.getElementById('installBtn');
+    if(b&&!window.matchMedia('(display-mode: standalone)').matches) b.hidden=false;
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('installBtn');
+    if(!b)return;
+    if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){b.hidden=true;return;}
+    b.addEventListener('click',function(){
+      if(!deferred)return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){deferred=null;b.hidden=true;});
+    });
+  });
+  window.addEventListener('appinstalled',function(){
+    var b=document.getElementById('installBtn'); if(b)b.hidden=true; deferred=null;
+  });
+})();

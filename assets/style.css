@@ -134,3 +134,11 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--bo
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
  .reveal{opacity:1;transform:none}}
+
+/* language selector + install + RTL */
+.langsel{width:auto;padding:7px 10px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;background:var(--surface);color:var(--text)}
+#installBtn{white-space:nowrap}
+html[dir="rtl"] body{font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}
+html[lang="hi"] body{font-family:Inter,"Nirmala UI","Mangal",sans-serif}
+html[lang="ja"] body{font-family:Inter,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media(max-width:560px){.nav{flex-wrap:wrap}.langsel{font-size:.82rem;padding:6px 8px}}

@@ -7,12 +7,19 @@
 <meta name="description" content="Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.">
 <link rel="canonical" href="https://kasun221.github.io/Tools-App/keyboard-tester/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:title" content="Keyboard Tester — Free Online Tool | Kasun Tools">
 <meta property="og:description" content="Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
@@ -20,25 +27,29 @@
 <header class="site"><div class="wrap nav">
 <a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
 <span class="sp"></span>
-<a href="../index.html">All Tools</a>
-<a href="../about/">About</a>
+<a href="../index.html" data-i18n="all_tools">All Tools</a>
+<a href="../about/" data-i18n="about">About</a>
+<select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
+<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+</select>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
 <button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
 </div></header>
 <main class="wrap">
-<p class="crumbs"><a href="../index.html">Home</a> › Testers › Keyboard Tester</p>
-<h1>⌨️ Keyboard Tester</h1>
-<p class="muted">Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.</p>
+<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a> › <span data-i18n-cat="Testers">Testers</span> › <span data-tool="keyboard-tester" data-part="name">Keyboard Tester</span></p>
+<h1>⌨️ <span data-tool="keyboard-tester" data-part="name">Keyboard Tester</span></h1>
+<p class="muted" data-tool="keyboard-tester" data-part="desc">Test every key on your keyboard online. Press any key and see it light up — check for dead or stuck keys free.</p>
 <div class="tool"><p class="muted">Click here, then press keys on your keyboard. Tested keys turn green.</p><div class="big" id="last">Press a key…</div><div class="keys" id="keys"></div><div class="row"><button class="ghost" onclick="location.reload()">Reset</button></div><p class="result" id="count">0 keys tested</p></div>
 <section class="faq">
-<h2>How to use Keyboard Tester</h2>
-<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
-<h2>Is it free and private?</h2>
-<p>Yes. Keyboard Tester is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
-<h2>Does it work on my phone?</h2>
-<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+<h2 data-i18n="faq_how" data-name-slug="keyboard-tester">How to use Keyboard Tester</h2>
+<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2 data-i18n="faq_free">Is it free and private?</h2>
+<p data-i18n="faq_free_p" data-name-slug="keyboard-tester">Yes. Keyboard Tester is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2 data-i18n="faq_phone">Does it work on my phone?</h2>
+<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
 </section>
-<h2>Related tools</h2>
-<div class="grid"><a class="card reveal" href="../mouse-tester/"><div class="ico">🖱️</div><h3>Mouse Tester &amp; CPS Test</h3><p>Test mouse buttons, scroll wheel and click speed (CPS) online free. Check double-click problems.</p></a><a class="card reveal" href="../mic-tester/"><div class="ico">🎤</div><h3>Microphone Tester</h3><p>Test your microphone online. See live volume level and record/play back your voice. Nothing is uploaded.</p></a><a class="card reveal" href="../webcam-tester/"><div class="ico">📷</div><h3>Webcam Tester</h3><p>Test your webcam / camera online free. Check video quality and take a snapshot. Nothing is uploaded.</p></a><a class="card reveal" href="../screen-test/"><div class="ico">🖥️</div><h3>Screen Dead Pixel &amp; Colour Test</h3><p>Check your screen for dead pixels, stuck pixels and backlight bleed with full-screen colours.</p></a></div>
+<h2 data-i18n="related">Related tools</h2>
+<div class="grid"><a class="card reveal" href="../mouse-tester/"><div class="ico">🖱️</div><h3 data-tool="mouse-tester" data-part="name">Mouse Tester &amp; CPS Test</h3><p data-tool="mouse-tester" data-part="desc">Test mouse buttons, scroll wheel and click speed (CPS) online free. Check double-click problems.</p></a><a class="card reveal" href="../mic-tester/"><div class="ico">🎤</div><h3 data-tool="mic-tester" data-part="name">Microphone Tester</h3><p data-tool="mic-tester" data-part="desc">Test your microphone online. See live volume level and record/play back your voice. Nothing is uploaded.</p></a><a class="card reveal" href="../webcam-tester/"><div class="ico">📷</div><h3 data-tool="webcam-tester" data-part="name">Webcam Tester</h3><p data-tool="webcam-tester" data-part="desc">Test your webcam / camera online free. Check video quality and take a snapshot. Nothing is uploaded.</p></a><a class="card reveal" href="../screen-test/"><div class="ico">🖥️</div><h3 data-tool="screen-test" data-part="name">Screen Dead Pixel &amp; Colour Test</h3><p data-tool="screen-test" data-part="desc">Check your screen for dead pixels, stuck pixels and backlight bleed with full-screen colours.</p></a></div>
 </main>
 <script>
 var tested={};
@@ -54,10 +65,12 @@ document.addEventListener('keydown',function(e){
 });
 </script>
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
-<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
-<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p><a href="../index.html" data-i18n="home">Home</a> · <a href="../about/" data-i18n="about">About</a> · <a href="../privacy/" data-i18n="privacy">Privacy</a></p>
+<p>© 2026 Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
 </div></footer>
 <script src="../assets/app.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script>
 </body>
 </html>

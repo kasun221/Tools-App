@@ -7,12 +7,19 @@
 <meta name="description" content="Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).">
 <link rel="canonical" href="https://kasun221.github.io/Tools-App/loan-calculator/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <meta property="og:title" content="Loan / EMI Calculator — Free Online Tool | Kasun Tools">
 <meta property="og:description" content="Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
@@ -20,25 +27,29 @@
 <header class="site"><div class="wrap nav">
 <a class="logo" href="../index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
 <span class="sp"></span>
-<a href="../index.html">All Tools</a>
-<a href="../about/">About</a>
+<a href="../index.html" data-i18n="all_tools">All Tools</a>
+<a href="../about/" data-i18n="about">About</a>
+<select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
+<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+</select>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
 <button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
 </div></header>
 <main class="wrap">
-<p class="crumbs"><a href="../index.html">Home</a> › Calculators › Loan / EMI Calculator</p>
-<h1>🏦 Loan / EMI Calculator</h1>
-<p class="muted">Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).</p>
+<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a> › <span data-i18n-cat="Calculators">Calculators</span> › <span data-tool="loan-calculator" data-part="name">Loan / EMI Calculator</span></p>
+<h1>🏦 <span data-tool="loan-calculator" data-part="name">Loan / EMI Calculator</span></h1>
+<p class="muted" data-tool="loan-calculator" data-part="desc">Calculate monthly loan payment (EMI), total interest and total payment. Works for bank loans in Sri Lanka (LKR).</p>
 <div class="tool"><label>Loan amount (Rs.)</label><input type="number" id="amt" value="1000000"><label>Annual interest rate (%)</label><input type="number" id="rate" value="12" step="0.1"><label>Period (years)</label><input type="number" id="yrs" value="5" step="0.5"><div class="row"><button onclick="calc()">Calculate</button></div><p class="result" id="out"></p></div>
 <section class="faq">
-<h2>How to use Loan / EMI Calculator</h2>
-<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
-<h2>Is it free and private?</h2>
-<p>Yes. Loan / EMI Calculator is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
-<h2>Does it work on my phone?</h2>
-<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+<h2 data-i18n="faq_how" data-name-slug="loan-calculator">How to use Loan / EMI Calculator</h2>
+<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2 data-i18n="faq_free">Is it free and private?</h2>
+<p data-i18n="faq_free_p" data-name-slug="loan-calculator">Yes. Loan / EMI Calculator is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2 data-i18n="faq_phone">Does it work on my phone?</h2>
+<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
 </section>
-<h2>Related tools</h2>
-<div class="grid"><a class="card reveal" href="../discount-calculator/"><div class="ico">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale price after discount, how much you save, and reverse discount (original price).</p></a><a class="card reveal" href="../percentage-calculator/"><div class="ico">%</div><h3>Percentage Calculator</h3><p>Percentage of a number, percentage increase/decrease, and what percent one number is of another.</p></a><a class="card reveal" href="../age-calculator/"><div class="ico">🎂</div><h3>Age Calculator</h3><p>Calculate exact age in years, months and days from date of birth.</p></a><a class="card reveal" href="../bmi-calculator/"><div class="ico">⚖️</div><h3>BMI Calculator</h3><p>Calculate Body Mass Index (BMI) from height and weight, with health category.</p></a></div>
+<h2 data-i18n="related">Related tools</h2>
+<div class="grid"><a class="card reveal" href="../discount-calculator/"><div class="ico">🏷️</div><h3 data-tool="discount-calculator" data-part="name">Discount Calculator</h3><p data-tool="discount-calculator" data-part="desc">Calculate sale price after discount, how much you save, and reverse discount (original price).</p></a><a class="card reveal" href="../percentage-calculator/"><div class="ico">%</div><h3 data-tool="percentage-calculator" data-part="name">Percentage Calculator</h3><p data-tool="percentage-calculator" data-part="desc">Percentage of a number, percentage increase/decrease, and what percent one number is of another.</p></a><a class="card reveal" href="../age-calculator/"><div class="ico">🎂</div><h3 data-tool="age-calculator" data-part="name">Age Calculator</h3><p data-tool="age-calculator" data-part="desc">Calculate exact age in years, months and days from date of birth.</p></a><a class="card reveal" href="../bmi-calculator/"><div class="ico">⚖️</div><h3 data-tool="bmi-calculator" data-part="name">BMI Calculator</h3><p data-tool="bmi-calculator" data-part="desc">Calculate Body Mass Index (BMI) from height and weight, with health category.</p></a></div>
 </main>
 <script>
 function money(n){return 'Rs. '+n.toLocaleString('en-LK',{maximumFractionDigits:2});}
@@ -49,10 +60,12 @@ function calc(){var P=+$('amt').value,r=+$('rate').value/1200,n=+$('yrs').value*
 calc();
 </script>
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
-<p><a href="../index.html">Home</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
-<p>© 2026 Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p><a href="../index.html" data-i18n="home">Home</a> · <a href="../about/" data-i18n="about">About</a> · <a href="../privacy/" data-i18n="privacy">Privacy</a></p>
+<p>© 2026 Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
 </div></footer>
 <script src="../assets/app.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){});});}</script>
 </body>
 </html>

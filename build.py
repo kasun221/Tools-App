@@ -147,7 +147,7 @@ function startTimed(){timed=true;tn=0;$('out').textContent='Go! 10 seconds…';
 
 # ---------- DEVELOPER / TEXT ----------
 tool("base64","🔐","Base64 Encode / Decode","Developer & Text",
- "Encode text to Base64 or decode Base64 to text online. Supports Unicode / Sinhala text.",
+ "Encode text to Base64 or decode Base64 to text online. Supports Unicode text.",
  '<div class="tool"><label>Text</label><textarea id="inp" placeholder="Type or paste text…"></textarea><div class="row"><button onclick="enc()">Encode →</button><button onclick="dec()">← Decode</button><button class="ghost" onclick="ktCopy($(\'out\').value,this)">Copy Result</button></div><label>Result</label><textarea id="out" readonly></textarea></div>',
  """function enc(){try{$('out').value=btoa(unescape(encodeURIComponent($('inp').value)));}catch(e){$('out').value='Error: '+e.message;}}
 function dec(){try{$('out').value=decodeURIComponent(escape(atob($('inp').value.trim())));}catch(e){$('out').value='Invalid Base64';}}""")
@@ -190,7 +190,7 @@ window.addEventListener('load',makeQr);""",
  head='<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>')
 
 tool("word-counter","🔤","Word & Character Counter","Developer & Text",
- "Count words, characters, sentences and paragraphs. Works with English and Sinhala text.",
+ "Count words, characters, sentences and paragraphs. Works with any language.",
  '<div class="tool"><label>Your text</label><textarea id="inp" placeholder="Paste or type text…"></textarea><p class="result" id="out">0 words</p></div>',
  """$('inp').addEventListener('input',function(){var t=$('inp').value;
  var words=t.trim()?t.trim().split(/\\s+/).length:0;
@@ -541,12 +541,19 @@ def layout(title, desc, path, body, head="", depth=0):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}">
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{p}manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasun Tools">
+<link rel="apple-touch-icon" href="{p}assets/icon-192.png">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/style.css">
 {head}
 </head>
@@ -554,41 +561,47 @@ def layout(title, desc, path, body, head="", depth=0):
 <header class="site"><div class="wrap nav">
 <a class="logo" href="{p}index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
 <span class="sp"></span>
-<a href="{p}index.html">All Tools</a>
-<a href="{p}about/">About</a>
+<a href="{p}index.html" data-i18n="all_tools">All Tools</a>
+<a href="{p}about/" data-i18n="about">About</a>
+<select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
+<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+</select>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
 <button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — free online tools that run in your browser. Your files and text never leave your device.</p>
-<p><a href="{p}index.html">Home</a> · <a href="{p}about/">About</a> · <a href="{p}privacy/">Privacy</a></p>
-<p>© {datetime.date.today().year} Kasun Tools · Made in Sri Lanka 🇱🇰</p>
+<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p><a href="{p}index.html" data-i18n="home">Home</a> · <a href="{p}about/" data-i18n="about">About</a> · <a href="{p}privacy/" data-i18n="privacy">Privacy</a></p>
+<p>© {datetime.date.today().year} Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
 </div></footer>
 <script src="{p}assets/app.js"></script>
+<script src="{p}assets/i18n.js"></script>
+<script>if('serviceWorker' in navigator){{window.addEventListener('load',function(){{navigator.serviceWorker.register('{p}sw.js').catch(function(){{}});}});}}</script>
 </body>
 </html>"""
 
 def faq(t):
     return f"""<section class="faq">
-<h2>How to use {html.escape(t['name'])}</h2>
-<p>Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
-<h2>Is it free and private?</h2>
-<p>Yes. {html.escape(t['name'])} is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
-<h2>Does it work on my phone?</h2>
-<p>Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+<h2 data-i18n="faq_how" data-name-slug="{t['slug']}">How to use {html.escape(t['name'])}</h2>
+<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
+<h2 data-i18n="faq_free">Is it free and private?</h2>
+<p data-i18n="faq_free_p" data-name-slug="{t['slug']}">Yes. {html.escape(t['name'])} is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
+<h2 data-i18n="faq_phone">Does it work on my phone?</h2>
+<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
 </section>"""
 
 # tool pages
 for t in TOOLS:
     related = [x for x in TOOLS if x["cat"]==t["cat"] and x["slug"]!=t["slug"]][:4]
-    rel_html = "".join(f'<a class="card reveal" href="../{r["slug"]}/"><div class="ico">{r["icon"]}</div><h3>{html.escape(r["name"])}</h3><p>{html.escape(r["desc"])}</p></a>' for r in related)
+    rel_html = "".join(f'<a class="card reveal" href="../{r["slug"]}/"><div class="ico">{r["icon"]}</div><h3 data-tool="{r["slug"]}" data-part="name">{html.escape(r["name"])}</h3><p data-tool="{r["slug"]}" data-part="desc">{html.escape(r["desc"])}</p></a>' for r in related)
     body = f"""<main class="wrap">
-<p class="crumbs"><a href="../index.html">Home</a> › {html.escape(t['cat'])} › {html.escape(t['name'])}</p>
-<h1>{t['icon']} {html.escape(t['name'])}</h1>
-<p class="muted">{html.escape(t['desc'])}</p>
+<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a> › <span data-i18n-cat="{html.escape(t['cat'])}">{html.escape(t['cat'])}</span> › <span data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</span></p>
+<h1>{t['icon']} <span data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</span></h1>
+<p class="muted" data-tool="{t['slug']}" data-part="desc">{html.escape(t['desc'])}</p>
 {t['body']}
 {faq(t)}
-<h2>Related tools</h2>
+<h2 data-i18n="related">Related tools</h2>
 <div class="grid">{rel_html}</div>
 </main>
 <script>
@@ -603,32 +616,32 @@ for t in TOOLS:
 sections = ""
 for cat in CATS:
     cards = "".join(
-        f'<a class="card reveal" href="{t["slug"]}/"><div class="ico">{t["icon"]}</div><h3>{html.escape(t["name"])}</h3><p>{html.escape(t["desc"])}</p></a>'
+        f'<a class="card reveal" href="{t["slug"]}/"><div class="ico">{t["icon"]}</div><h3 data-tool="{t["slug"]}" data-part="name">{html.escape(t["name"])}</h3><p data-tool="{t["slug"]}" data-part="desc">{html.escape(t["desc"])}</p></a>'
         for t in TOOLS if t["cat"]==cat)
-    sections += f'<h2 class="cat">{cat}</h2><div class="grid">{cards}</div>'
+    sections += f'<h2 class="cat" data-i18n-cat="{cat}">{cat}</h2><div class="grid">{cards}</div>'
 
 home_body = f"""<div class="hero">
 <div class="aurora"></div>
 <div class="hero-in wrap">
-<p class="pill">✨ {len(TOOLS)} free tools · No sign-up · 100% private</p>
-<h1>Free Online Tools,<br><span class="grad">Beautifully Simple.</span></h1>
-<p>Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and everyday tools — all free, all in your browser. Your files are never uploaded.</p>
-<div class="search"><input id="toolSearch" type="search" placeholder="🔍 Search tools… (e.g. keyboard, NIC, PDF, loan)" aria-label="Search tools"></div>
+<p class="pill" data-i18n="pill" data-count="{len(TOOLS)}">✨ {len(TOOLS)} free tools · No sign-up · 100% private</p>
+<h1><span data-i18n="hero1">Free Online Tools,</span><br><span class="grad" data-i18n="hero2">Beautifully Simple.</span></h1>
+<p data-i18n="hero_p">Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and everyday tools — all free, all in your browser. Your files are never uploaded.</p>
+<div class="search"><input id="toolSearch" type="search" data-i18n-ph="search_ph" placeholder="🔍 Search tools… (e.g. keyboard, NIC, PDF, loan)" aria-label="Search tools"></div>
 <div class="chips">
-<a class="chip" href="keyboard-tester/">⌨️ Keyboard Tester</a>
-<a class="chip" href="nic-checker/">🇱🇰 NIC Checker</a>
-<a class="chip" href="image-compressor/">🗜️ Compress Image</a>
-<a class="chip" href="loan-calculator/">🏦 Loan Calculator</a>
-<a class="chip" href="qr-code-generator/">📱 QR Generator</a>
+<a class="chip" href="keyboard-tester/"><span data-tool="keyboard-tester" data-part="name">⌨️ Keyboard Tester</span></a>
+<a class="chip" href="nic-checker/"><span data-tool="nic-checker" data-part="name">🇱🇰 NIC Checker</span></a>
+<a class="chip" href="image-compressor/"><span data-tool="image-compressor" data-part="name">🗜️ Compress Image</span></a>
+<a class="chip" href="loan-calculator/"><span data-tool="loan-calculator" data-part="name">🏦 Loan Calculator</span></a>
+<a class="chip" href="qr-code-generator/"><span data-tool="qr-code-generator" data-part="name">📱 QR Generator</span></a>
 </div>
 </div></div>
 <main class="wrap">{sections}
 <section class="why reveal">
-<h2>Why Kasun Tools?</h2>
+<h2 data-i18n="why">Why Kasun Tools?</h2>
 <div class="grid">
-<div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
-<div class="card"><div class="ico">⚡</div><h3>Fast &amp; free</h3><p>No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
-<div class="card"><div class="ico">🌍</div><h3>For everyone, worldwide</h3><p>Testers, calculators, image and PDF tools that work on any phone or computer, anywhere.</p></div>
+<div class="card"><div class="ico">🔒</div><h3 data-i18n="why1t">Private by design</h3><p data-i18n="why1p">Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
+<div class="card"><div class="ico">⚡</div><h3 data-i18n="why2t">Fast &amp; free</h3><p data-i18n="why2p">No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
+<div class="card"><div class="ico">🌍</div><h3 data-i18n="why3t">For everyone, worldwide</h3><p data-i18n="why3p">Testers, calculators, image and PDF tools that work on any phone or computer, anywhere.</p></div>
 </div></section>
 </main>"""
 
@@ -641,7 +654,7 @@ with open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8") as f:
 for slug,title,desc,content in [
  ("about","About Kasun Tools","About Kasun Tools — free, private online tools made in Sri Lanka.",
   f"""<main class="wrap"><h1>About Kasun Tools</h1>
-  <p>Kasun Tools is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools for Sri Lanka such as the NIC date-of-birth checker and Sinhala keyboard.</p>
+  <p>Kasun Tools is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools such as the NIC date-of-birth checker.</p>
   <p>Every tool runs directly in your browser. That means it is fast, it works without sign-up, and your files and text stay private on your own device.</p>
   <p>Made with ❤️ in Sri Lanka.</p></main>"""),
  ("privacy","Privacy Policy | Kasun Tools","Kasun Tools privacy policy — tools run in your browser, files are never uploaded.",
@@ -677,6 +690,67 @@ open(os.path.join(ROOT,"vercel.json"),"w").write(
 # ~2MB test file for speed test (repeating pattern, compresses on wire if gzip; still a rough guide)
 with open(os.path.join(ROOT,"assets","speedtest.txt"),"w") as f:
     f.write("0123456789abcdef"*131072)
+
+
+# PWA: manifest + service worker (relative paths; works under /Tools-App/ subpath)
+import json as _json, hashlib as _hashlib
+manifest = {
+  "name": "Kasun Tools", "short_name": "Kasun Tools",
+  "description": f"{len(TOOLS)} free online tools: testers, calculators, image & PDF tools, developer utilities. Private, no sign-up.",
+  "lang": "en", "start_url": ".", "scope": ".", "display": "standalone",
+  "background_color": "#0b1020", "theme_color": "#7c3aed",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
+open(os.path.join(ROOT,"manifest.webmanifest"),"w").write(_json.dumps(manifest,indent=2))
+precache = ["./","index.html","404.html","about/","privacy/","assets/style.css","assets/app.js",
+            "assets/i18n.js","assets/icon-192.png","assets/icon-512.png","favicon.svg",
+            "manifest.webmanifest"] + [t["slug"]+"/" for t in TOOLS]
+ver = _hashlib.md5((",".join(precache)+today).encode()).hexdigest()[:10]
+sw = """// Kasun Tools service worker: cache-first static, network-first HTML
+var CACHE='kasun-tools-__VER__';
+var PRECACHE=__LIST__;
+self.addEventListener('install',function(e){
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return Promise.all(PRECACHE.map(function(u){return c.add(u).catch(function(){});}));
+  }).then(function(){return self.skipWaiting();}));
+});
+self.addEventListener('activate',function(e){
+  e.waitUntil(caches.keys().then(function(keys){
+    return Promise.all(keys.map(function(k){return k!==CACHE?caches.delete(k):null;}));
+  }).then(function(){return self.clients.claim();}));
+});
+self.addEventListener('fetch',function(e){
+  var req=e.request;
+  if(req.method!=='GET')return;
+  var url=new URL(req.url);
+  if(url.origin!==location.origin)return;
+  var isHTML=req.mode==='navigate'||(req.headers.get('accept')||'').indexOf('text/html')>-1;
+  if(isHTML){
+    e.respondWith(fetch(req).then(function(res){
+      var copy=res.clone();
+      caches.open(CACHE).then(function(c){c.put(req,copy);});
+      return res;
+    }).catch(function(){
+      return caches.match(req,{ignoreSearch:true}).then(function(r){
+        return r||caches.match('index.html');
+      });
+    }));
+  }else{
+    e.respondWith(caches.match(req,{ignoreSearch:true}).then(function(cached){
+      var net=fetch(req).then(function(res){
+        if(res.ok){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(req,copy);});}
+        return res;
+      }).catch(function(){return cached;});
+      return cached||net;
+    }));
+  }
+});
+""".replace("__VER__",ver).replace("__LIST__",_json.dumps(precache))
+open(os.path.join(ROOT,"sw.js"),"w").write(sw)
 
 print(f"Built {len(TOOLS)} tools + home/about/privacy/404")
 for t in TOOLS: print(" -", t["slug"])

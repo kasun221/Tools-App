@@ -528,10 +528,98 @@ function conv(){if(!file){$('out').textContent='Choose an image first';return;}
 
 # ---------- RENDER ----------
 CATS = ["Testers","Developer & Text","Calculators","Images & Documents"]
-CAT_SI = {"Testers":"","Developer & Text":"","Calculators":"","Images & Documents":""}
+CAT_CLASS = {"Testers":"testers","Developer & Text":"dev","Calculators":"calc","Images & Documents":"img"}
+CAT_DESC_KEY = {"Testers":"catdesc_testers","Developer & Text":"catdesc_dev",
+                "Calculators":"catdesc_calc","Images & Documents":"catdesc_img"}
+CAT_DESC = {
+ "Testers":"Check your keyboard, mouse, mic, camera, screen and speakers in seconds.",
+ "Developer & Text":"Encode, format, generate and convert — the utilities developers reach for daily.",
+ "Calculators":"Loans, discounts, age, BMI and more, calculated instantly as you type.",
+ "Images & Documents":"Compress, resize and convert images and PDFs — without uploading a thing.",
+}
+POPULAR = ["keyboard-tester","mic-tester","image-compressor","pdf-tools","qr-code-generator","loan-calculator"]
+
+# Inline SVG line icons (24x24, stroke=currentColor) — one per tool
+ICON_PATHS = {
+ "keyboard-tester":'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
+ "mouse-tester":'<rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 6v3.5"/>',
+ "mic-tester":'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ "webcam-tester":'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+ "screen-test":'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ "speaker-test":'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/>',
+ "internet-speed-test":'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+ "typing-speed-test":'<path d="M5 7h14M5 12h9M5 17h6"/><path d="M17.5 14.5 21 18l-3.5 3.5"/>',
+ "reaction-time-test":'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+ "spacebar-counter":'<rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 16v1.5M18 16v1.5M6 12h12"/>',
+ "base64":'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
+ "json-formatter":'<path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/>',
+ "url-encode":'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ "password-generator":'<circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16 6l3 3M13.5 8.5l2.5 2.5"/>',
+ "qr-code-generator":'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+ "word-counter":'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+ "case-converter":'<path d="m4 18 4.5-11L13 18M5.8 14h5.4M15.5 12.5a2.8 2.8 0 1 1 5.4 1c-.3 2.3-2.7 2-2.7 4.5"/>',
+ "lorem-ipsum":'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/>',
+ "color-picker":'<path d="m12 3-9.5 9.5a2.1 2.1 0 0 0 0 3L7 20a2.1 2.1 0 0 0 3 0L19.5 10.5a2.1 2.1 0 0 0 0-3z"/><path d="m14.5 5.5 4 4M5 21c1.5-1 4-1 4-3.5"/>',
+ "gradient-generator":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15c4-6 7-8 10-8 3.5 0 5.5 2 8 2"/>',
+ "hash-generator":'<path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/>',
+ "uuid-generator":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h6M17 14h.01"/>',
+ "timestamp-converter":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ "markdown-preview":'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 15V9l3 3 3-3v6M16 9v6M13.8 12.8 16 15l2.2-2.2"/>',
+ "html-entity":'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+ "loan-calculator":'<path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2.5 10.5 12 3l9.5 7.5z"/>',
+ "discount-calculator":'<path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+ "percentage-calculator":'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+ "age-calculator":'<path d="M4 21h16M5 21v-4.5A2.5 2.5 0 0 1 7.5 14h9A2.5 2.5 0 0 1 19 16.5V21M12 14V9M12 9a1.8 1.8 0 1 0-1.8-1.8M12 9a1.8 1.8 0 1 1 1.8-1.8"/>',
+ "bmi-calculator":'<path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/><path d="M6 12h4l1.5-3 2 5L15 12h3"/>',
+ "unit-converter":'<path d="M4 7h13M13.5 3.5 17 7l-3.5 3.5M20 17H7M10.5 13.5 7 17l3.5 3.5"/>',
+ "currency-converter":'<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.2c-.7-1-1.8-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.5-3.2-1.6"/>',
+ "date-difference":'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h4"/>',
+ "nic-checker":'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16.5c.6-1.4 1.4-2 2.5-2s1.9.6 2.5 2M14.5 9.5H18M14.5 13H18"/>',
+ "passport-photo":'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/>',
+ "image-compressor":'<path d="M8 3v4a1 1 0 0 1-1 1H3M16 3v4a1 1 0 0 0 1 1h4M8 21v-4a1 1 0 0 0-1-1H3M16 21v-4a1 1 0 0 1 1-1h4"/><rect x="8" y="8" width="8" height="8" rx="1.5"/>',
+ "image-resizer":'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ "image-to-pdf":'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5L16.5 13l3 3.5"/>',
+ "pdf-tools":'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 16.5v-4h1.6a1.6 1.6 0 0 1 0 3.2H8.5M13.5 16.5v-4h1.8M17 16.5v-4"/>',
+ "emoji-picker":'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+ "image-converter":'<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>',
+}
+def icon_svg(slug, cls="ic"):
+    paths = ICON_PATHS.get(slug, '<circle cx="12" cy="12" r="9"/>')
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
+
+UI_ICONS = {
+ "shield":'<path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>',
+ "zap":'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+ "globe":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/>',
+ "search":'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
+ "sun":'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+ "moon":'<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>',
+ "wifioff":'<path d="m3 3 18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 3.6-2.2M12 20h.01M1.4 9a15 15 0 0 1 5-2.8M22.6 9a15 15 0 0 0-8.5-3.4"/>',
+ "arrow":'<path d="M5 12h14M13.5 6l6 6-6 6"/>',
+ "check":'<path d="m4.5 12.5 5 5 10-11"/>',
+ "spark":'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>',
+}
+def ui_icon(name, cls="ic"):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{UI_ICONS[name]}</svg>')
+
+def card_html(t, prefix=""):
+    return (f'<a class="card reveal cat-{CAT_CLASS[t["cat"]]}" href="{prefix}{t["slug"]}/">'
+            f'<span class="ico">{icon_svg(t["slug"])}</span>'
+            f'<span class="card-arrow">{ui_icon("arrow","ic ic-sm")}</span>'
+            f'<h3 data-tool="{t["slug"]}" data-part="name">{html.escape(t["name"])}</h3>'
+            f'<p data-tool="{t["slug"]}" data-part="desc">{html.escape(t["desc"])}</p></a>')
 
 def layout(title, desc, path, body, head="", depth=0):
     p = "../"*depth
+    foot_cats = "".join(
+        f'<li><a href="{p}index.html#cat-{CAT_CLASS[c]}" data-i18n-cat="{html.escape(c)}">{html.escape(c)}</a></li>'
+        for c in CATS)
+    by_slug = {t["slug"]: t for t in TOOLS}
+    foot_pop = "".join(
+        f'<li><a href="{p}{s}/" data-tool="{s}" data-part="name">{html.escape(by_slug[s]["name"])}</a></li>'
+        for s in POPULAR)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -553,28 +641,52 @@ def layout(title, desc, path, body, head="", depth=0):
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/style.css">
 {head}
 </head>
-<body>
+<body data-prefix="{p}">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="{p}index.html"><span class="mark">K</span> Kasun&nbsp;Tools</a>
+<a class="logo" href="{p}index.html" aria-label="Kasun Tools home"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
 <span class="sp"></span>
+<nav class="nav-links" aria-label="Main">
 <a href="{p}index.html" data-i18n="all_tools">All Tools</a>
 <a href="{p}about/" data-i18n="about">About</a>
+</nav>
+<button id="paletteBtn" class="search-btn" type="button" aria-label="Search tools (Ctrl+K)">{ui_icon("search","ic ic-sm")}<span data-i18n="search_btn">Search</span><kbd>⌘K</kbd></button>
 <select id="langSel" class="langsel" aria-label="Language / Idioma / Langue">
-<option value="en">🌐 English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
+<option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ja">日本語</option>
 </select>
-<button id="installBtn" class="ghost small" data-i18n="install" hidden>📲 Install App</button>
-<button id="themeBtn" class="ghost small" aria-label="Toggle dark mode">🌓</button>
+<button id="installBtn" class="ghost small" data-i18n="install" hidden>Install App</button>
+<button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">{ui_icon("moon","ic ic-sm icon-moon")}{ui_icon("sun","ic ic-sm icon-sun")}</button>
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
-<p><strong>Kasun Tools</strong> — <span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
-<p><a href="{p}index.html" data-i18n="home">Home</a> · <a href="{p}about/" data-i18n="about">About</a> · <a href="{p}privacy/" data-i18n="privacy">Privacy</a></p>
-<p>© {datetime.date.today().year} Kasun Tools · <span data-i18n="made">Made in Sri Lanka</span> 🇱🇰</p>
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="logo" href="{p}index.html"><span class="mark">K</span><span class="logo-text">Kasun&nbsp;Tools</span></a>
+<p><span data-i18n="footer_text">free online tools that run in your browser. Your files and text never leave your device.</span></p>
+<p class="foot-badges"><span class="badge">{ui_icon("shield","ic ic-xs")}<span data-i18n="trust_noup">No uploads</span></span><span class="badge">{ui_icon("zap","ic ic-xs")}<span data-i18n="trust_instant">Instant results</span></span></p>
+</div>
+<nav aria-label="Categories"><h4 data-i18n="foot_cats">Categories</h4><ul>{foot_cats}</ul></nav>
+<nav aria-label="Popular tools"><h4 data-i18n="foot_popular">Popular tools</h4><ul>{foot_pop}</ul></nav>
+<nav aria-label="Company"><h4 data-i18n="foot_company">Company</h4><ul>
+<li><a href="{p}index.html" data-i18n="home">Home</a></li>
+<li><a href="{p}about/" data-i18n="about">About</a></li>
+<li><a href="{p}privacy/" data-i18n="privacy">Privacy</a></li>
+</ul></nav>
+</div>
+<div class="foot-bar"><span>© {datetime.date.today().year} Kasun Tools</span><span data-i18n="made">Made in Sri Lanka</span></div>
 </div></footer>
+<div id="palette" class="palette" hidden role="dialog" aria-modal="true" aria-label="Search tools">
+<div class="palette-backdrop" data-palette-close></div>
+<div class="palette-box">
+<div class="palette-input">{ui_icon("search","ic")}<input id="paletteInput" type="text" data-i18n-ph="palette_ph" placeholder="Search 41 tools…" autocomplete="off" aria-label="Search tools"><kbd>esc</kbd></div>
+<ul id="paletteList" class="palette-list" role="listbox"></ul>
+<div class="palette-foot"><span data-i18n="palette_hint">↑↓ to navigate · Enter to open</span><span>{len(TOOLS)} tools</span></div>
+</div></div>
+<script src="{p}assets/palette.js"></script>
 <script src="{p}assets/app.js"></script>
 <script src="{p}assets/i18n.js"></script>
 <script>if('serviceWorker' in navigator){{window.addEventListener('load',function(){{navigator.serviceWorker.register('{p}sw.js').catch(function(){{}});}});}}</script>
@@ -583,25 +695,29 @@ def layout(title, desc, path, body, head="", depth=0):
 
 def faq(t):
     return f"""<section class="faq">
-<h2 data-i18n="faq_how" data-name-slug="{t['slug']}">How to use {html.escape(t['name'])}</h2>
-<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p>
-<h2 data-i18n="faq_free">Is it free and private?</h2>
-<p data-i18n="faq_free_p" data-name-slug="{t['slug']}">Yes. {html.escape(t['name'])} is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p>
-<h2 data-i18n="faq_phone">Does it work on my phone?</h2>
-<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p>
+<details open><summary data-i18n="faq_how" data-name-slug="{t['slug']}">How to use {html.escape(t['name'])}</summary>
+<p data-i18n="faq_how_p">Open this page, use the tool above, and get your result instantly. No sign-up, no installation and nothing to pay.</p></details>
+<details><summary data-i18n="faq_free">Is it free and private?</summary>
+<p data-i18n="faq_free_p" data-name-slug="{t['slug']}">Yes. {html.escape(t['name'])} is completely free and runs 100% in your browser. Your text, photos and files are never uploaded to a server, so your private information stays on your device.</p></details>
+<details><summary data-i18n="faq_phone">Does it work on my phone?</summary>
+<p data-i18n="faq_phone_p">Yes, this tool is mobile-friendly and works on Android, iPhone, tablets and computers in any modern browser.</p></details>
 </section>"""
 
 # tool pages
 for t in TOOLS:
     related = [x for x in TOOLS if x["cat"]==t["cat"] and x["slug"]!=t["slug"]][:4]
-    rel_html = "".join(f'<a class="card reveal" href="../{r["slug"]}/"><div class="ico">{r["icon"]}</div><h3 data-tool="{r["slug"]}" data-part="name">{html.escape(r["name"])}</h3><p data-tool="{r["slug"]}" data-part="desc">{html.escape(r["desc"])}</p></a>' for r in related)
-    body = f"""<main class="wrap">
-<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a> › <span data-i18n-cat="{html.escape(t['cat'])}">{html.escape(t['cat'])}</span> › <span data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</span></p>
-<h1>{t['icon']} <span data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</span></h1>
+    rel_html = "".join(card_html(r, "../") for r in related)
+    body = f"""<main class="wrap" id="main">
+<p class="crumbs"><a href="../index.html" data-i18n="home">Home</a><span aria-hidden="true">›</span><a href="../index.html#cat-{CAT_CLASS[t['cat']]}" data-i18n-cat="{html.escape(t['cat'])}">{html.escape(t['cat'])}</a><span aria-hidden="true">›</span><span aria-current="page" data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</span></p>
+<div class="tool-head cat-{CAT_CLASS[t['cat']]}">
+<span class="ico ico-lg">{icon_svg(t['slug'],"ic ic-lg")}</span>
+<div><h1 data-tool="{t['slug']}" data-part="name">{html.escape(t['name'])}</h1>
 <p class="muted" data-tool="{t['slug']}" data-part="desc">{html.escape(t['desc'])}</p>
+<p class="badges"><span class="badge">{ui_icon("check","ic ic-xs")}<span data-i18n="badge_free">Free forever</span></span><span class="badge">{ui_icon("shield","ic ic-xs")}<span data-i18n="badge_private">100% private — no uploads</span></span><span class="badge">{ui_icon("zap","ic ic-xs")}<span data-i18n="badge_nosignup">No sign-up</span></span></p>
+</div></div>
 {t['body']}
 {faq(t)}
-<h2 data-i18n="related">Related tools</h2>
+<h2 class="related-h" data-i18n="related">Related tools</h2>
 <div class="grid">{rel_html}</div>
 </main>
 <script>
@@ -615,33 +731,35 @@ for t in TOOLS:
 # homepage
 sections = ""
 for cat in CATS:
-    cards = "".join(
-        f'<a class="card reveal" href="{t["slug"]}/"><div class="ico">{t["icon"]}</div><h3 data-tool="{t["slug"]}" data-part="name">{html.escape(t["name"])}</h3><p data-tool="{t["slug"]}" data-part="desc">{html.escape(t["desc"])}</p></a>'
-        for t in TOOLS if t["cat"]==cat)
-    sections += f'<h2 class="cat" data-i18n-cat="{cat}">{cat}</h2><div class="grid">{cards}</div>'
+    tools_in = [t for t in TOOLS if t["cat"]==cat]
+    cards = "".join(card_html(t) for t in tools_in)
+    sections += f"""<section class="cat-sec" id="cat-{CAT_CLASS[cat]}">
+<div class="cat-head"><h2 class="cat" data-i18n-cat="{cat}">{cat}</h2><span class="cat-count">{len(tools_in)}</span></div>
+<p class="cat-desc" data-i18n="{CAT_DESC_KEY[cat]}">{CAT_DESC[cat]}</p>
+<div class="grid">{cards}</div></section>"""
+
+by_slug = {t["slug"]: t for t in TOOLS}
+chips = "".join(
+    f'<a class="chip" href="{s}/">{icon_svg(s,"ic ic-sm")}<span data-tool="{s}" data-part="name">{html.escape(by_slug[s]["name"])}</span></a>'
+    for s in POPULAR[:5])
 
 home_body = f"""<div class="hero">
-<div class="aurora"></div>
+<div class="aurora"></div><div class="hero-grid" aria-hidden="true"></div>
 <div class="hero-in wrap">
-<p class="pill" data-i18n="pill" data-count="{len(TOOLS)}">✨ {len(TOOLS)} free tools · No sign-up · 100% private</p>
+<p class="pill">{ui_icon("spark","ic ic-sm")}<span data-i18n="pill" data-count="{len(TOOLS)}">{len(TOOLS)} free tools · No sign-up · 100% private</span></p>
 <h1><span data-i18n="hero1">Free Online Tools,</span><br><span class="grad" data-i18n="hero2">Beautifully Simple.</span></h1>
-<p data-i18n="hero_p">Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and everyday tools — all free, all in your browser. Your files are never uploaded.</p>
-<div class="search"><input id="toolSearch" type="search" data-i18n-ph="search_ph" placeholder="🔍 Search tools… (e.g. keyboard, NIC, PDF, loan)" aria-label="Search tools"></div>
-<div class="chips">
-<a class="chip" href="keyboard-tester/"><span data-tool="keyboard-tester" data-part="name">⌨️ Keyboard Tester</span></a>
-<a class="chip" href="nic-checker/"><span data-tool="nic-checker" data-part="name">🇱🇰 NIC Checker</span></a>
-<a class="chip" href="image-compressor/"><span data-tool="image-compressor" data-part="name">🗜️ Compress Image</span></a>
-<a class="chip" href="loan-calculator/"><span data-tool="loan-calculator" data-part="name">🏦 Loan Calculator</span></a>
-<a class="chip" href="qr-code-generator/"><span data-tool="qr-code-generator" data-part="name">📱 QR Generator</span></a>
-</div>
+<p class="hero-sub" data-i18n="hero_p">Keyboard &amp; mic testers, calculators, image &amp; PDF tools, developer utilities and everyday tools — all free, all in your browser. Your files are never uploaded.</p>
+<div class="search">{ui_icon("search","ic search-ic")}<input id="toolSearch" type="search" data-i18n-ph="search_ph" placeholder="Search tools… (e.g. keyboard, PDF, loan)" aria-label="Search tools"><kbd class="search-kbd">⌘K</kbd></div>
+<p class="trust-row"><span>{ui_icon("shield","ic ic-sm")}<span data-i18n="trust_noup">No uploads</span></span><span>{ui_icon("zap","ic ic-sm")}<span data-i18n="trust_instant">Instant results</span></span><span>{ui_icon("wifioff","ic ic-sm")}<span data-i18n="trust_offline">Works offline</span></span><span>{ui_icon("globe","ic ic-sm")}<span data-i18n="stat_lang">8 languages</span></span></p>
+<div class="popular"><span class="popular-label" data-i18n="popular">Popular</span><div class="chips">{chips}</div></div>
 </div></div>
-<main class="wrap">{sections}
+<main class="wrap" id="main">{sections}
 <section class="why reveal">
 <h2 data-i18n="why">Why Kasun Tools?</h2>
-<div class="grid">
-<div class="card"><div class="ico">🔒</div><h3 data-i18n="why1t">Private by design</h3><p data-i18n="why1p">Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
-<div class="card"><div class="ico">⚡</div><h3 data-i18n="why2t">Fast &amp; free</h3><p data-i18n="why2p">No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
-<div class="card"><div class="ico">🌍</div><h3 data-i18n="why3t">For everyone, worldwide</h3><p data-i18n="why3p">Testers, calculators, image and PDF tools that work on any phone or computer, anywhere.</p></div>
+<div class="grid why-grid">
+<div class="card why-card"><span class="ico">{ui_icon("shield")}</span><h3 data-i18n="why1t">Private by design</h3><p data-i18n="why1p">Everything runs on your device. Photos, PDFs and text never leave your phone or computer.</p></div>
+<div class="card why-card"><span class="ico">{ui_icon("zap")}</span><h3 data-i18n="why2t">Fast &amp; free</h3><p data-i18n="why2p">No sign-up, no waiting, no payment. Open a tool and use it in seconds.</p></div>
+<div class="card why-card"><span class="ico">{ui_icon("globe")}</span><h3 data-i18n="why3t">For everyone, worldwide</h3><p data-i18n="why3p">Testers, calculators, image and PDF tools that work on any phone or computer, anywhere.</p></div>
 </div></section>
 </main>"""
 
@@ -653,12 +771,12 @@ with open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8") as f:
 # about / privacy / 404
 for slug,title,desc,content in [
  ("about","About Kasun Tools","About Kasun Tools — free, private online tools made in Sri Lanka.",
-  f"""<main class="wrap"><h1>About Kasun Tools</h1>
+  f"""<main class="wrap prose" id="main"><h1>About Kasun Tools</h1>
   <p>Kasun Tools is a free collection of {len(TOOLS)} everyday online tools — device testers, calculators, developer utilities, image &amp; PDF tools, and special tools such as the NIC date-of-birth checker.</p>
   <p>Every tool runs directly in your browser. That means it is fast, it works without sign-up, and your files and text stay private on your own device.</p>
-  <p>Made with ❤️ in Sri Lanka.</p></main>"""),
+  <p>Made in Sri Lanka, for the whole world.</p></main>"""),
  ("privacy","Privacy Policy | Kasun Tools","Kasun Tools privacy policy — tools run in your browser, files are never uploaded.",
-  """<main class="wrap"><h1>Privacy Policy</h1>
+  """<main class="wrap prose" id="main"><h1>Privacy Policy</h1>
   <p><strong>Your data stays on your device.</strong> All tools on Kasun Tools run locally in your web browser using JavaScript. Text you type, photos you open and PDF files you process are never uploaded to our servers.</p>
   <h2>Cookies &amp; local storage</h2>
   <p>We store only your dark/light theme preference in your browser's local storage. We do not use tracking cookies.</p>
@@ -672,7 +790,7 @@ for slug,title,desc,content in [
 
 with open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8") as f:
     f.write(layout("Page Not Found | Kasun Tools","This page does not exist.","/404",
-      '<main class="wrap" style="text-align:center;padding:60px 16px"><h1 style="font-size:4rem">404</h1><p>Sorry, this page does not exist.</p><p><a class="btn" href="/index.html">← Back to all tools</a></p></main>'))
+      '<main class="wrap" id="main" style="text-align:center;padding:80px 16px"><h1 class="grad" style="font-size:4.5rem;margin:0">404</h1><p class="muted">Sorry, this page does not exist.</p><p><a class="btn" href="index.html">Back to all tools</a></p></main>'))
 
 # sitemap / robots / favicon / vercel / speedtest file
 today = datetime.date.today().isoformat()
@@ -692,6 +810,13 @@ with open(os.path.join(ROOT,"assets","speedtest.txt"),"w") as f:
     f.write("0123456789abcdef"*131072)
 
 
+
+# command-palette index (all tools, for Cmd+K search on every page)
+import json as _json
+_palette = [{"s":t["slug"],"n":t["name"],"d":t["desc"],"c":t["cat"],"cc":CAT_CLASS[t["cat"]]} for t in TOOLS]
+open(os.path.join(ROOT,"assets","palette.js"),"w",encoding="utf-8").write(
+    "window.KT_TOOLS="+_json.dumps(_palette,ensure_ascii=False)+";\n")
+
 # PWA: manifest + service worker (relative paths; works under /Tools-App/ subpath)
 import json as _json, hashlib as _hashlib
 manifest = {
@@ -707,9 +832,9 @@ manifest = {
 }
 open(os.path.join(ROOT,"manifest.webmanifest"),"w").write(_json.dumps(manifest,indent=2))
 precache = ["./","index.html","404.html","about/","privacy/","assets/style.css","assets/app.js",
-            "assets/i18n.js","assets/icon-192.png","assets/icon-512.png","favicon.svg",
+            "assets/i18n.js","assets/palette.js","assets/icon-192.png","assets/icon-512.png","favicon.svg",
             "manifest.webmanifest"] + [t["slug"]+"/" for t in TOOLS]
-ver = _hashlib.md5((",".join(precache)+today).encode()).hexdigest()[:10]
+ver = _hashlib.md5((",".join(precache)+today+"".join(open(os.path.join(ROOT,"assets",f),encoding="utf-8",errors="ignore").read() for f in ["style.css","app.js","i18n.js","palette.js"])).encode()).hexdigest()[:10]
 sw = """// Kasun Tools service worker: cache-first static, network-first HTML
 var CACHE='kasun-tools-__VER__';
 var PRECACHE=__LIST__;
